@@ -1,0 +1,12 @@
+{{- $src := .src -}}
+{{- $alt := .alt | default "" -}}
+{{- $size := .size | default "lead" -}}
+{{- $resolved := $src -}}
+{{- if not (or (hasPrefix $src "http://") (hasPrefix $src "https://") (hasPrefix $src "//")) -}}
+  {{- $resolved = strings.TrimPrefix "/" $src | relURL -}}
+{{- end -}}
+<div class="sk-cover-frame{{ if eq $size "sm" }} sk-cover-frame--sm{{ end }}">
+  <div class="sk-cover-mat">
+    <img src="{{ $resolved }}" alt="{{ $alt }}" loading="{{ if eq $size "sm" }}lazy{{ else }}eager{{ end }}">
+  </div>
+</div>

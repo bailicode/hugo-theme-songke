@@ -1,0 +1,79 @@
+baseURL = "http://localhost:1313/"
+languageCode = "zh-CN"
+title = "百里觅码"
+themesDir = ".."
+theme = "hugo-theme-songke"
+contentDir = "../bailicode.github.io/content"
+staticDir = ["../bailicode.github.io/static", "static"]
+ignoreFiles = ['\.obsidian', '\.base$', '\.gitignore$']
+hasCJKLanguage = true
+paginate = 12
+pluralizeListTitles = false
+
+[permalinks]
+  posts = "/:filename/"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[taxonomies]
+  series = "series"
+  tags = "tags"
+  categories = "categories"
+
+[menu]
+  [[menu.main]]
+    name = "主页"
+    url = "/"
+    weight = 10
+  [[menu.main]]
+    name = "文录"
+    url = "/posts/"
+    weight = 20
+  [[menu.main]]
+    name = "分类"
+    url = "/categories/"
+    weight = 30
+  [[menu.main]]
+    name = "标签"
+    url = "/tags/"
+    weight = 40
+
+[params]
+  brand = "百里觅码"
+  seal = "百"
+  subtitle = "聚焦 Kubernetes、Go、Linux 与 AI 工程实战的技术志。"
+  author = "百里"
+  defaultTheme = "light"
+  mainSections = ["posts"]
+  github = "https://github.com/bailicode"
+
+[params.fonts]
+  mode = "cdn" # "cdn" | "self" | "system"
+  url = "https://fonts.googleapis.cn/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&display=swap"
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = true
+    lineNos = false
+    tabWidth = 4
+
+[related]
+  includeNewer = true
+  threshold = 60
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 80
+  [[related.indices]]
+    name = "categories"
+    weight = 60
+  [[related.indices]]
+    name = "date"
+    weight = 10

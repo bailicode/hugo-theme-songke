@@ -1,0 +1,57 @@
+{{ define "main" }}
+{{- $groups := .Pages.GroupByDate "2006" -}}
+{{- $total := len .Pages -}}
+{{- $heading := .Title -}}
+{{- if eq .Section "posts" -}}
+  {{- $heading = "文录编年" -}}
+{{- end -}}
+
+<section class="sk-page-head">
+  <div class="sk-double-rule" aria-hidden="true"></div>
+  <div class="sk-archive-eyebrow">
+    <a class="sk-article-back" href="{{ .Site.Home.RelPermalink }}">← 返回首页</a>
+  </div>
+  <h1 class="sk-page-title">{{ $heading }}</h1>
+  <p class="sk-page-subtitle sk-tabular">
+    {{- if gt (len $groups) 0 -}}
+      {{- $newest := (index $groups 0).Key -}}
+      {{- $oldest := (index $groups (sub (len $groups) 1)).Key -}}
+      {{ if eq $newest $oldest }}{{ $newest }}{{ else }}{{ $oldest }} — {{ $newest }}{{ end }} · 共 {{ $total }} 篇
+    {{- else -}}
+      暂无文录
+    {{- end -}}
+  </p>
+</section>
+
+{{- if gt (len $groups) 1 -}}
+<nav class="sk-year-nav" aria-label="年份跳转">
+  {{- range $groups -}}
+  <a class="sk-year-chip" href="#year-{{ .Key }}">
+    <span class="sk-tabular">{{ .Key }}</span>
+    <span class="sk-domain-count sk-tabular">{{ len .Pages }}</span>
+  </a>
+  {{- end -}}
+</nav>
+{{- end -}}
+
+{{- range $groups -}}
+<section id="year-{{ .Key }}" class="sk-archive-year">
+  <div class="sk-archive-year-head">
+    <h2 class="sk-archive-year-title sk-tabular">{{ .Key }}</h2>
+    <span class="sk-archive-year-rule" aria-hidden="true"></span>
+    <span class="sk-archive-year-count sk-tabular">{{ len .Pages }} 篇</span>
+  </div>
+  <ol class="sk-archive-list">
+    {{- range .Pages -}}
+    <li class="sk-archive-row">
+      <time class="sk-archive-date sk-tabular" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01·02" }}</time>
+      <a class="sk-archive-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- with .Params.categories -}}
+      <span class="sk-archive-cat">{{ index . 0 }}</span>
+      {{- end -}}
+    </li>
+    {{- end -}}
+  </ol>
+</section>
+{{- end -}}
+{{ end }}

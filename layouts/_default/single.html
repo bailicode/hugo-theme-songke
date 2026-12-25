@@ -1,0 +1,142 @@
+{{ define "readingProgress" }}
+<div class="sk-progress-bar" data-reading-progress aria-hidden="true">
+  <div class="sk-progress-fill" data-reading-progress-fill></div>
+</div>
+{{ end }}
+
+{{ define "shellClass" }}{{- if and (ne .Params.toc false) (strings.Contains .TableOfContents "<li") }} sk-shell--reading{{- end -}}{{ end }}
+
+{{ define "main" }}
+{{- $mainSections := .Site.Params.mainSections | default (slice "posts") -}}
+{{- $isMainPost := in $mainSections .Section -}}
+{{- $hasToc := and (ne .Params.toc false) (strings.Contains .TableOfContents "<li") -}}
+{{- $author := .Params.author | default .Site.Params.author -}}
+{{- $related := slice -}}
+{{- if $isMainPost -}}
+  {{- $related = .Site.RegularPages.Related . | first 3 -}}
+{{- end -}}
+
+<div class="sk-article-layout{{ if $hasToc }} sk-article-layout--with-toc{{ end }}">
+  <article class="sk-article" data-article-body>
+    <header class="sk-article-header">
+      <div class="sk-double-rule" aria-hidden="true"></div>
+      <div class="sk-article-eyebrow">
+        <a class="sk-article-back" href="{{ .Site.Home.RelPermalink }}">{{ if $isMainPost }}← 返回文录{{ else }}← 返回首页{{ end }}</a>
+        {{- with .Params.categories -}}
+          <span class="sk-meta-sep" aria-hidden="true">/</span>
+          <span class="sk-article-cats">
+            {{- range $i, $cat := . -}}
+              {{- if gt $i 0 }}<span class="sk-meta-sep" aria-hidden="true">·</span>{{ end -}}
+              <a href="{{ printf "categories/%s/" ($cat | urlize) | relLangURL }}">{{ $cat }}</a>
+            {{- end -}}
+          </span>
+        {{- end -}}
+      </div>
+
+      <h1 class="sk-article-title">{{ .Title }}</h1>
+
+      {{- with .Description -}}
+      <p class="sk-article-deck">{{ . | plainify }}</p>
+      {{- end -}}
+
+      <div class="sk-article-meta">
+        <time class="sk-tabular" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006·01·02" }}</time>
+        {{- if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") -}}
+          <span class="sk-meta-sep" aria-hidden="true">·</span>
+          <span class="sk-tabular">修订于 {{ .Lastmod.Format "2006·01·02" }}</span>
+        {{- end -}}
+        {{- if gt .WordCount 0 -}}
+          <span class="sk-meta-sep" aria-hidden="true">·</span>
+          <span class="sk-tabular">约 {{ .WordCount }} 字</span>
+        {{- end -}}
+        {{- if gt .ReadingTime 0 -}}
+          <span class="sk-meta-sep" aria-hidden="true">·</span>
+          <span class="sk-tabular">约 {{ .ReadingTime }} 分钟</span>
+        {{- end -}}
+        {{- with $author -}}
+          <span class="sk-meta-sep" aria-hidden="true">·</span>
+          <span>{{ . }}</span>
+        {{- end -}}
+      </div>
+
+      {{- with .Params.tags -}}
+      <div class="sk-article-tags" aria-label="文章标签">
+        {{- range . -}}
+          <a class="sk-tag-pill" href="{{ printf "tags/%s/" (. | urlize) | relLangURL }}">#{{ . }}</a>
+        {{- end -}}
+      </div>
+      {{- end -}}
+    </header>
+
+    {{- with (.Params.cover | default .Params.image) -}}
+    <figure class="sk-article-cover">
+      {{- partial "post-cover.html" (dict "src" . "alt" $.Title "size" "article") -}}
+      {{- with $.Params.coverCaption -}}
+      <figcaption class="sk-cover-caption">{{ . }}</figcaption>
+      {{- end -}}
+    </figure>
+    {{- end -}}
+
+    {{- if $hasToc -}}
+      {{- partial "toc.html" (dict "page" . "variant" "mobile") -}}
+    {{- end -}}
+
+    <div class="sk-prose" data-prose-content>
+      {{ .Content }}
+    </div>
+
+    {{- if $isMainPost -}}
+    <div class="sk-article-end" aria-hidden="true">
+      <span class="sk-article-end-line"></span>
+      <span class="sk-article-end-mark">· 完 ·</span>
+      <span class="sk-article-end-line"></span>
+    </div>
+
+    {{- if gt (len $related) 0 -}}
+    <section class="sk-related" aria-label="相关文录">
+      <h2 class="sk-related-heading">相关文录</h2>
+      <ul class="sk-related-list">
+        {{- range $related -}}
+        <li class="sk-related-item">
+          <time class="sk-related-date sk-tabular" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006·01·02" }}</time>
+          <a class="sk-related-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </li>
+        {{- end -}}
+      </ul>
+    </section>
+    {{- end -}}
+
+    {{- if or .PrevInSection .NextInSection -}}
+    <nav class="sk-post-nav" aria-label="上下篇导航">
+      {{- with .PrevInSection -}}
+      <a class="sk-post-nav-card sk-post-nav-card--prev" href="{{ .RelPermalink }}">
+        <span class="sk-post-nav-label">← 上一篇</span>
+        <span class="sk-post-nav-title">{{ .Title }}</span>
+      </a>
+      {{- else -}}
+      <div class="sk-post-nav-spacer" aria-hidden="true"></div>
+      {{- end -}}
+      {{- with .NextInSection -}}
+      <a class="sk-post-nav-card sk-post-nav-card--next" href="{{ .RelPermalink }}">
+        <span class="sk-post-nav-label">下一篇 →</span>
+        <span class="sk-post-nav-title">{{ .Title }}</span>
+      </a>
+      {{- else -}}
+      <div class="sk-post-nav-spacer" aria-hidden="true"></div>
+      {{- end -}}
+    </nav>
+    {{- end -}}
+    {{- end -}}
+  </article>
+
+  {{- if $hasToc -}}
+    {{- partial "toc.html" (dict "page" . "variant" "desktop") -}}
+  {{- end -}}
+</div>
+
+<button type="button" class="sk-back-top" data-back-top aria-label="返回顶部" title="返回顶部" hidden>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m18 15-6-6-6 6"></path>
+  </svg>
+</button>
+{{ end }}

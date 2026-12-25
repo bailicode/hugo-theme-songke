@@ -1,0 +1,161 @@
+{{ define "main" }}
+{{- $mainSections := .Site.Params.mainSections | default (slice "posts") -}}
+{{- $allPages := where .Site.RegularPages "Section" "in" $mainSections -}}
+{{- $totalPosts := len $allPages -}}
+{{- $totalCats := len .Site.Taxonomies.categories -}}
+{{- $newestYear := "" -}}
+{{- $oldestYear := "" -}}
+{{- if gt $totalPosts 0 -}}
+  {{- $newestYear = (index $allPages 0).Date.Format "2006" -}}
+  {{- $oldestYear = (index $allPages (sub $totalPosts 1)).Date.Format "2006" -}}
+{{- end -}}
+
+{{- $featured := where $allPages "Params.featured" true -}}
+{{- $lead := "" -}}
+{{- $leadStamp := "新刻" -}}
+{{- if gt (len $featured) 0 -}}
+  {{- $lead = index $featured 0 -}}
+  {{- $leadStamp = "精选" -}}
+{{- else if gt $totalPosts 0 -}}
+  {{- $lead = index $allPages 0 -}}
+{{- end -}}
+
+{{- $listPages := $allPages -}}
+{{- if $lead -}}
+  {{- $listPages = where $allPages "RelPermalink" "ne" $lead.RelPermalink -}}
+{{- end -}}
+{{- $paginator := .Paginate $listPages -}}
+
+{{- if eq $paginator.PageNumber 1 -}}
+<section class="sk-hero">
+  <div class="sk-double-rule" aria-hidden="true"></div>
+  <div class="sk-hero-grid">
+    <div class="sk-hero-copy">
+      <p class="sk-hero-colophon sk-tabular">
+        技术志{{ if and $oldestYear $newestYear }} · {{ if eq $oldestYear $newestYear }}{{ $newestYear }}{{ else }}{{ $oldestYear }} — {{ $newestYear }}{{ end }}{{ end }}
+      </p>
+      <h1 class="sk-hero-title">{{ .Site.Params.brand | default .Site.Title }}</h1>
+      {{- with (.Site.Params.subtitle | default .Site.Params.description) -}}
+      <p class="sk-hero-subtitle">{{ . | plainify }}</p>
+      {{- end -}}
+    </div>
+    {{- if gt $totalPosts 0 -}}
+    <div class="sk-hero-ledger" aria-label="站点文录统计">
+      <div class="sk-ledger-item">
+        <span class="sk-ledger-num sk-tabular">{{ $totalPosts }}</span>
+        <span class="sk-ledger-label">篇文录</span>
+      </div>
+      {{- if gt $totalCats 0 -}}
+      <span class="sk-ledger-divider" aria-hidden="true"></span>
+      <div class="sk-ledger-item">
+        <span class="sk-ledger-num sk-tabular">{{ $totalCats }}</span>
+        <span class="sk-ledger-label">个领域</span>
+      </div>
+      {{- end -}}
+    </div>
+    {{- end -}}
+  </div>
+</section>
+
+{{- with $lead -}}
+  {{- $leadCover := .Params.cover | default .Params.image | default "" -}}
+  {{- $leadSummary := (.Description | default .Plain) | plainify | htmlUnescape | htmlUnescape | replaceRE "\\s+" " " | replaceRE "^ | $" "" | truncate 160 | htmlUnescape -}}
+<article class="sk-lead{{ if $leadCover }} sk-lead--has-cover{{ else }} sk-lead--typo{{ end }}">
+  <div class="sk-lead-body">
+    <div class="sk-lead-top">
+      <span class="sk-stamp">{{ $leadStamp }}</span>
+      <time class="sk-tabular" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006·01·02" }}</time>
+      {{- with .Params.categories -}}
+        <span class="sk-meta-sep" aria-hidden="true">·</span>
+        <span>{{ delimit (first 2 .) " / " }}</span>
+      {{- end -}}
+    </div>
+    <h2 class="sk-lead-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{- with $leadSummary -}}
+    <p class="sk-lead-excerpt">{{ . }}</p>
+    {{- end -}}
+    <div class="sk-lead-footer">
+      {{- if gt .ReadingTime 0 -}}<span class="sk-tabular">约 {{ .ReadingTime }} 分钟阅读</span>{{- else -}}<span></span>{{- end -}}
+      <a class="sk-lead-cta" href="{{ .RelPermalink }}">细读全文 →</a>
+    </div>
+  </div>
+  {{- with $leadCover -}}
+  <a class="sk-cover-link sk-lead-cover" href="{{ $lead.RelPermalink }}" aria-label="{{ $lead.Title }}">
+    {{- partial "post-cover.html" (dict "src" . "alt" $lead.Title "size" "lead") -}}
+  </a>
+  {{- end -}}
+</article>
+{{- end -}}
+{{- end -}}
+
+{{- $topCats := first 10 .Site.Taxonomies.categories.ByCount -}}
+{{- if gt (len $topCats) 0 -}}
+<section class="sk-domain-bar" data-domain-bar data-index-url="{{ "index.json" | relURL }}" aria-label="领域快筛">
+  <div class="sk-domain-scroll">
+    <a class="sk-domain-chip" href="{{ .Site.Home.RelPermalink }}" data-domain-chip data-category="" aria-current="true">
+      <span>全部</span>
+      <span class="sk-domain-count sk-tabular">{{ $totalPosts }}</span>
+    </a>
+    {{- range $topCats -}}
+    <a class="sk-domain-chip" href="{{ .Page.RelPermalink }}" data-domain-chip data-category="{{ .Page.Title }}" aria-current="false">
+      <span>{{ .Page.Title }}</span>
+      <span class="sk-domain-count sk-tabular">{{ .Count }}</span>
+    </a>
+    {{- end -}}
+    <a class="sk-domain-all-link" href="{{ "categories/" | relLangURL }}">全部专题 →</a>
+  </div>
+  <div class="sk-filter-status" data-filter-status hidden>
+    <span data-filter-status-text></span>
+    <span class="sk-filter-status-actions">
+      <a href="{{ "categories/" | relLangURL }}" data-filter-status-link>查看专题页 →</a>
+      <button type="button" class="sk-filter-reset" data-filter-reset>重置</button>
+    </span>
+  </div>
+</section>
+{{- end -}}
+
+<ol class="sk-catalogue" data-catalogue-list>
+  {{- range $paginator.Pages -}}
+    {{- $item := . -}}
+    {{- $cover := .Params.cover | default .Params.image | default "" -}}
+    {{- $summary := (.Description | default .Plain) | plainify | htmlUnescape | htmlUnescape | replaceRE "\\s+" " " | replaceRE "^ | $" "" | truncate 130 | htmlUnescape -}}
+  <li class="sk-catalogue-item{{ if $cover }} sk-catalogue-item--has-cover{{ end }}">
+    <time class="sk-cat-date sk-tabular" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006·01·02" }}</time>
+    <div class="sk-cat-body">
+      <h2 class="sk-cat-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{- with $summary -}}
+      <p class="sk-cat-excerpt">{{ . }}</p>
+      {{- end -}}
+      <div class="sk-cat-meta">
+        {{- with .Params.categories -}}
+          <span class="sk-cat-cat">{{ delimit (first 2 .) " / " }}</span>
+          {{- if gt $item.ReadingTime 0 -}}<span class="sk-meta-sep" aria-hidden="true">·</span>{{- end -}}
+        {{- end -}}
+        {{- if gt .ReadingTime 0 -}}<span class="sk-tabular">约 {{ .ReadingTime }} 分钟</span>{{- end -}}
+      </div>
+    </div>
+    {{- with $cover -}}
+    <a class="sk-cover-link sk-cat-thumb" href="{{ $item.RelPermalink }}" aria-hidden="true" tabindex="-1">
+      {{- partial "post-cover.html" (dict "src" . "alt" "" "size" "sm") -}}
+    </a>
+    {{- end -}}
+  </li>
+  {{- end -}}
+</ol>
+
+{{- if gt $paginator.TotalPages 1 -}}
+<nav class="sk-pagination" data-catalogue-pagination aria-label="分页导航">
+  {{- if $paginator.HasPrev -}}
+    <a class="sk-page-link" href="{{ $paginator.Prev.URL }}">← 上一卷</a>
+  {{- else -}}
+    <span class="sk-page-link sk-page-link--disabled" aria-disabled="true">← 上一卷</span>
+  {{- end -}}
+  <span class="sk-page-indicator sk-tabular">第 {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }} 卷</span>
+  {{- if $paginator.HasNext -}}
+    <a class="sk-page-link" href="{{ $paginator.Next.URL }}">下一卷 →</a>
+  {{- else -}}
+    <span class="sk-page-link sk-page-link--disabled" aria-disabled="true">下一卷 →</span>
+  {{- end -}}
+</nav>
+{{- end -}}
+{{ end }}

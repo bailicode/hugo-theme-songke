@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="宋式青绿山水示意封面">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ECE7DC"/>
+      <stop offset="65%" stop-color="#F7F5F0"/>
+      <stop offset="100%" stop-color="#E6E8E3"/>
+    </linearGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FA8A2" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#C9D3CE" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4B7B7D" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#7D9E9D" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2C4446" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#4B7B7D" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <rect x="36" y="36" width="1128" height="558" fill="none" stroke="#C8C0B2" stroke-width="1"/>
+  <rect x="46" y="46" width="1108" height="538" fill="none" stroke="#C8C0B2" stroke-width="0.6" stroke-opacity="0.6"/>
+  <circle cx="910" cy="180" r="46" fill="#A93E33" fill-opacity="0.14"/>
+  <path d="M0 420 Q180 280 390 360 T810 310 Q1010 265 1200 355 L1200 630 L0 630 Z" fill="url(#m1)"/>
+  <path d="M0 475 Q240 330 480 415 T980 355 Q1100 330 1200 395 L1200 630 L0 630 Z" fill="url(#m2)"/>
+  <path d="M0 530 Q300 410 610 495 T1200 455 L1200 630 L0 630 Z" fill="url(#m3)"/>
+  <rect x="96" y="102" width="44" height="44" rx="4" fill="#A93E33"/>
+  <text x="118" y="133" text-anchor="middle" fill="#F7F5F0" font-family="Georgia, 'Songti SC', serif" font-size="24" font-weight="600">刻</text>
+  <text x="96" y="210" fill="#1F1E1C" font-family="Georgia, 'Songti SC', serif" font-size="44" letter-spacing="6">宋刻版心</text>
+  <text x="96" y="256" fill="#6B6760" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="20" letter-spacing="2">秩序 · 留白 · 格物致知</text>
+</svg>

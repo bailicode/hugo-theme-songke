@@ -1,0 +1,310 @@
+/* SongKe Inner Pages & Refined Technical Prose Typography */
+.sk-page-head {
+  padding: 36px 0 24px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--sk-border);
+}
+
+.sk-page-title {
+  margin: 0 0 8px;
+  font-family: var(--sk-font-serif);
+  font-size: clamp(1.6rem, 2.8vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--sk-ink);
+}
+
+.sk-page-subtitle {
+  margin: 0;
+  color: var(--sk-muted);
+  font-size: 0.94rem;
+}
+
+.sk-post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sk-post-item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--sk-border);
+}
+
+.sk-post-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--sk-muted);
+  font-size: 0.83rem;
+  margin-bottom: 6px;
+}
+
+.sk-post-title {
+  margin: 0;
+  font-family: var(--sk-font-serif);
+  font-size: 1.18rem;
+  line-height: 1.44;
+}
+
+.sk-post-title a {
+  color: var(--sk-ink);
+}
+
+.sk-post-title a:hover {
+  color: var(--sk-accent);
+}
+
+/* Long-form prose */
+.sk-prose {
+  color: var(--sk-ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.88;
+  overflow-wrap: anywhere;
+}
+
+.sk-prose > :first-child {
+  margin-top: 0;
+}
+
+.sk-prose p {
+  margin: 0 0 1.25em;
+}
+
+.sk-prose h1,
+.sk-prose h2,
+.sk-prose h3,
+.sk-prose h4 {
+  position: relative;
+  font-family: var(--sk-font-serif);
+  color: var(--sk-ink);
+  line-height: 1.36;
+  letter-spacing: 0.015em;
+  scroll-margin-top: calc(var(--sk-header-h) + 28px);
+}
+
+.sk-prose h2 {
+  font-size: 1.42rem;
+  font-weight: 700;
+  margin: 2.2em 0 0.78em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--sk-border);
+}
+
+.sk-prose h3 {
+  font-size: 1.18rem;
+  font-weight: 600;
+  margin: 1.75em 0 0.6em;
+}
+
+.sk-prose h4 {
+  font-size: 1.04rem;
+  font-weight: 600;
+  margin: 1.4em 0 0.5em;
+}
+
+.sk-heading-anchor {
+  margin-left: 8px;
+  font-family: var(--sk-font-mono);
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--sk-faint);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 160ms var(--sk-ease), color 160ms var(--sk-ease);
+}
+
+.sk-heading:hover .sk-heading-anchor,
+.sk-heading:focus-within .sk-heading-anchor,
+.sk-heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.sk-heading-anchor:hover {
+  color: var(--sk-accent);
+}
+
+.sk-prose a:not(.sk-heading-anchor) {
+  color: var(--sk-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--sk-border-strong);
+  text-underline-offset: 3px;
+  transition: color 160ms var(--sk-ease), text-decoration-color 160ms var(--sk-ease);
+}
+
+.sk-prose a:not(.sk-heading-anchor):hover {
+  color: var(--sk-accent-hover);
+  text-decoration-color: var(--sk-accent);
+}
+
+.sk-prose strong {
+  color: var(--sk-ink);
+  font-weight: 600;
+}
+
+.sk-prose ul,
+.sk-prose ol {
+  margin: 0 0 1.25em;
+  padding-left: 1.45em;
+}
+
+.sk-prose li {
+  margin: 0.35em 0;
+}
+
+.sk-prose li > ul,
+.sk-prose li > ol {
+  margin: 0.3em 0 0.45em;
+}
+
+.sk-prose li::marker {
+  color: var(--sk-accent);
+}
+
+.sk-prose hr {
+  border: 0;
+  height: 1px;
+  margin: 2.2em auto;
+  background: linear-gradient(90deg, transparent 0%, var(--sk-border-strong) 25%, var(--sk-border-strong) 75%, transparent 100%);
+}
+
+.sk-prose blockquote {
+  margin: 1.5em 0;
+  padding: 12px 18px;
+  border: 1px solid var(--sk-border);
+  border-left: 2.5px solid var(--sk-accent);
+  border-radius: 0 var(--sk-radius-sm) var(--sk-radius-sm) 0;
+  background: var(--sk-surface);
+  color: var(--sk-ink-soft);
+  font-size: 0.96rem;
+}
+
+.sk-prose blockquote > :first-child {
+  margin-top: 0;
+}
+
+.sk-prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.sk-prose pre {
+  margin: 1.5em 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius);
+  background: var(--sk-surface);
+  font-family: var(--sk-font-mono);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.sk-prose code {
+  font-family: var(--sk-font-mono);
+  font-size: 0.86em;
+}
+
+.sk-prose :not(pre) > code {
+  padding: 1.5px 5.5px;
+  border: 1px solid var(--sk-border);
+  border-radius: 3px;
+  background: var(--sk-surface-muted);
+  color: var(--sk-ink);
+}
+
+/* Scroll-safe responsive tables */
+.sk-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.6em 0;
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-sm);
+  background: var(--sk-surface);
+}
+
+.sk-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.sk-table-wrap table {
+  margin: 0;
+}
+
+.sk-prose th,
+.sk-prose td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--sk-border);
+  border-right: 1px solid var(--sk-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sk-prose th:last-child,
+.sk-prose td:last-child {
+  border-right: none;
+}
+
+.sk-prose tr:last-child td {
+  border-bottom: none;
+}
+
+.sk-prose th {
+  background: var(--sk-surface-muted);
+  color: var(--sk-ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sk-prose tbody tr:nth-child(even) {
+  background: var(--sk-surface-hover);
+}
+
+/* Inline prose images (T4 wires lightbox) */
+.sk-prose-img {
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em auto;
+  padding: 4px;
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-sm);
+  background: var(--sk-surface);
+  cursor: zoom-in;
+}
+
+.sk-terms-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sk-terms-item a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-sm);
+  background: var(--sk-surface);
+  color: var(--sk-ink-soft);
+  font-size: 0.9rem;
+}
+
+.sk-terms-item a:hover {
+  border-color: var(--sk-border-strong);
+  color: var(--sk-accent);
+}
+
+.sk-terms-count {
+  color: var(--sk-muted);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}

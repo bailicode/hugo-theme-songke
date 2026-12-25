@@ -1,0 +1,13 @@
+name = "SongKe"
+license = "MIT"
+licenselink = "https://github.com/bailicode/hugo-theme-songke/blob/main/LICENSE"
+description = "东方宋式美学技术博客 Hugo 主题 · Song-dynasty editorial clarity for technical writing."
+homepage = "https://github.com/bailicode/hugo-theme-songke"
+demosite = "https://bailicode.github.io/hugo-theme-songke/"
+tags = ["blog", "minimal", "minimalist", "technical", "chinese", "dark-mode", "light", "responsive", "typography", "editorial"]
+features = ["editorial-layout", "dark-mode", "search", "toc", "code-copy", "lightbox", "katex", "mermaid", "cover-framing", "zero-sass"]
+min_version = "0.114.0"
+
+[author]
+  name = "bailicode"
+  homepage = "https://github.com/bailicode"

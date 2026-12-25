@@ -1,0 +1,21 @@
+{{- $hasMermaid := .Page.Store.Get "hasMermaid" -}}
+{{- $strippedRaw := replaceRE "(?s)```.*?```" "" .RawContent -}}
+{{- $hasMath := or .Params.math .Params.mathjax (gt (len (findRE "\\$\\$[\\s\\S]+?\\$\\$|\\\\\\[|\\\\\\(" $strippedRaw)) 0) -}}
+
+{{- if $hasMermaid -}}
+  {{- $mermaidCDN := .Site.Params.cdn.mermaid | default "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js" -}}
+  <script src="{{ $mermaidCDN }}" defer></script>
+  {{- $mermaidInit := resources.Get "js/mermaid-init.js" | resources.Minify | resources.Fingerprint -}}
+  <script src="{{ $mermaidInit.RelPermalink }}" integrity="{{ $mermaidInit.Data.Integrity }}" defer></script>
+{{- end -}}
+
+{{- if $hasMath -}}
+  {{- $katexCSS := .Site.Params.cdn.katexCSS | default "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" -}}
+  {{- $katexJS := .Site.Params.cdn.katexJS | default "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" -}}
+  {{- $katexAuto := .Site.Params.cdn.katexAutoRender | default "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" -}}
+  <link rel="stylesheet" href="{{ $katexCSS }}">
+  <script src="{{ $katexJS }}" defer></script>
+  <script src="{{ $katexAuto }}" defer></script>
+  {{- $mathInit := resources.Get "js/math-init.js" | resources.Minify | resources.Fingerprint -}}
+  <script src="{{ $mathInit.RelPermalink }}" integrity="{{ $mathInit.Data.Integrity }}" defer></script>
+{{- end -}}

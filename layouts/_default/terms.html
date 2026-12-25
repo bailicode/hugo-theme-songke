@@ -1,0 +1,55 @@
+{{ define "main" }}
+{{- $plural := .Data.Plural -}}
+{{- $heading := .Title -}}
+{{- if eq $plural "categories" -}}
+  {{- $heading = "分类专题" -}}
+{{- else if eq $plural "tags" -}}
+  {{- $heading = "标签索引" -}}
+{{- end -}}
+
+<section class="sk-page-head">
+  <div class="sk-double-rule" aria-hidden="true"></div>
+  <div class="sk-archive-eyebrow">
+    <a class="sk-article-back" href="{{ .Site.Home.RelPermalink }}">← 返回首页</a>
+  </div>
+  <h1 class="sk-page-title">{{ $heading }}</h1>
+  <p class="sk-page-subtitle sk-tabular">共 {{ len .Data.Terms }} 项</p>
+</section>
+
+{{- if eq $plural "categories" -}}
+<div class="sk-category-grid">
+  {{- range .Data.Terms.ByCount -}}
+  <a class="sk-category-card" href="{{ .Page.RelPermalink }}">
+    <div class="sk-category-card-top">
+      <span class="sk-category-name">{{ .Page.Title }}</span>
+      <span class="sk-category-count sk-tabular">{{ .Count }} 篇</span>
+    </div>
+    {{- if gt (len .Pages) 0 -}}
+    <p class="sk-category-latest">{{ (index .Pages 0).Title }}</p>
+    {{- end -}}
+  </a>
+  {{- end -}}
+</div>
+{{- else -}}
+<div class="sk-tag-filter-bar">
+  <input class="sk-tag-filter-input" type="search" data-tag-filter placeholder="筛选标签…" aria-label="筛选标签" autocomplete="off">
+  <span class="sk-tag-filter-count sk-tabular" data-tag-filter-count>共 {{ len .Data.Terms }} 项</span>
+</div>
+<ul class="sk-terms-list">
+  {{- range .Data.Terms.ByCount -}}
+    {{- $tier := "sk-tag-tier-1" -}}
+    {{- if ge .Count 20 -}}
+      {{- $tier = "sk-tag-tier-3" -}}
+    {{- else if ge .Count 8 -}}
+      {{- $tier = "sk-tag-tier-2" -}}
+    {{- end -}}
+  <li class="sk-terms-item {{ $tier }}" data-tag-item data-tag-name="{{ .Page.Title }}">
+    <a href="{{ .Page.RelPermalink }}">
+      <span>#{{ .Page.Title }}</span>
+      <span class="sk-terms-count">{{ .Count }}</span>
+    </a>
+  </li>
+  {{- end -}}
+</ul>
+{{- end -}}
+{{ end }}

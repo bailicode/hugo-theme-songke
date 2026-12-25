@@ -1,0 +1,274 @@
+/* SongKe Dual-Theme Syntax Highlighting (Chroma noClasses = false) */
+/* Light: 素笺浅墨矿物色 · Dark: 松烟夜光端砚色 */
+
+:root,
+html[data-theme="light"] {
+  --sk-code-bg: #FAF8F3;
+  --sk-code-head: #F1ECE2;
+  --sk-code-ink: #2B2823;
+  --sk-syn-comment: #857E72;
+  --sk-syn-keyword: #8E3A30;
+  --sk-syn-string: #3A6B60;
+  --sk-syn-func: #2F5C75;
+  --sk-syn-number: #9A5B2A;
+  --sk-syn-attr: #5D4F7A;
+  --sk-syn-op: #5A554C;
+  --sk-syn-del: #9B2C2C;
+  --sk-syn-del-bg: rgba(168, 59, 48, 0.10);
+  --sk-syn-ins: #2C6E52;
+  --sk-syn-ins-bg: rgba(44, 110, 82, 0.10);
+  --sk-syn-hl-bg: rgba(61, 110, 112, 0.09);
+}
+
+html[data-theme="dark"] {
+  --sk-code-bg: #1B1D1B;
+  --sk-code-head: #232623;
+  --sk-code-ink: #DDD7CB;
+  --sk-syn-comment: #767268;
+  --sk-syn-keyword: #D98579;
+  --sk-syn-string: #88BDA8;
+  --sk-syn-func: #84B2C9;
+  --sk-syn-number: #D4A16D;
+  --sk-syn-attr: #B4A2D1;
+  --sk-syn-op: #A8A297;
+  --sk-syn-del: #E58C82;
+  --sk-syn-del-bg: rgba(201, 86, 74, 0.16);
+  --sk-syn-ins: #88C9A5;
+  --sk-syn-ins-bg: rgba(136, 201, 165, 0.14);
+  --sk-syn-hl-bg: rgba(123, 176, 178, 0.12);
+}
+
+/* Framed code block card */
+.sk-code-block {
+  margin: 1.55em 0;
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius);
+  background: var(--sk-code-bg);
+  overflow: hidden;
+}
+
+.sk-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 12px 6px 14px;
+  border-bottom: 1px solid var(--sk-border);
+  background: var(--sk-code-head);
+}
+
+.sk-code-lang {
+  font-family: var(--sk-font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--sk-muted);
+  user-select: none;
+}
+
+.sk-code-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-sm);
+  background: var(--sk-surface);
+  color: var(--sk-muted);
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 160ms var(--sk-ease), color 160ms var(--sk-ease), background-color 160ms var(--sk-ease);
+}
+
+.sk-code-copy:hover {
+  border-color: var(--sk-border-strong);
+  color: var(--sk-ink);
+  background: var(--sk-surface-hover);
+}
+
+.sk-code-copy .sk-icon-check {
+  display: none;
+}
+
+.sk-code-copy[data-copied="true"] {
+  border-color: var(--sk-accent);
+  color: var(--sk-accent);
+  background: var(--sk-accent-soft);
+}
+
+.sk-code-copy[data-copied="true"] .sk-icon-copy {
+  display: none;
+}
+
+.sk-code-copy[data-copied="true"] .sk-icon-check {
+  display: block;
+}
+
+/* Remove inner double borders/margins when enhanced */
+.sk-code-block .highlight {
+  margin: 0;
+  background: transparent;
+}
+
+.sk-code-block pre {
+  margin: 0 !important;
+  padding: 14px 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--sk-code-ink);
+  overflow-x: auto;
+  font-family: var(--sk-font-mono);
+  font-size: 0.855rem;
+  line-height: 1.66;
+  tab-size: 4;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sk-border-strong) transparent;
+}
+
+.sk-code-block pre::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.sk-code-block pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sk-code-block pre::-webkit-scrollbar-thumb {
+  background: var(--sk-border-strong);
+  border-radius: 2px;
+}
+
+.sk-code-block pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Chroma token classes */
+.chroma {
+  color: var(--sk-code-ink);
+  background: transparent;
+}
+
+.chroma .hl {
+  display: block;
+  width: 100%;
+  background: var(--sk-syn-hl-bg);
+}
+
+.chroma .err {
+  color: var(--sk-syn-del);
+}
+
+/* Comments */
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .cs,
+.chroma .cp,
+.chroma .cpf {
+  color: var(--sk-syn-comment);
+  font-style: italic;
+}
+
+/* Keywords */
+.chroma .k,
+.chroma .kc,
+.chroma .kd,
+.chroma .kn,
+.chroma .kp,
+.chroma .kr,
+.chroma .kt,
+.chroma .ow {
+  color: var(--sk-syn-keyword);
+  font-weight: 500;
+}
+
+/* Strings */
+.chroma .s,
+.chroma .sa,
+.chroma .sb,
+.chroma .sc,
+.chroma .dl,
+.chroma .sd,
+.chroma .s2,
+.chroma .se,
+.chroma .sh,
+.chroma .si,
+.chroma .sx,
+.chroma .sr,
+.chroma .s1,
+.chroma .ss {
+  color: var(--sk-syn-string);
+}
+
+/* Numbers & literals */
+.chroma .m,
+.chroma .mb,
+.chroma .mf,
+.chroma .mh,
+.chroma .mi,
+.chroma .il,
+.chroma .mo,
+.chroma .l,
+.chroma .ld {
+  color: var(--sk-syn-number);
+}
+
+/* Functions, classes, types */
+.chroma .nf,
+.chroma .fm,
+.chroma .nc,
+.chroma .nn,
+.chroma .ne,
+.chroma .nb,
+.chroma .bp {
+  color: var(--sk-syn-func);
+}
+
+/* Attributes, keys, tags, decorators */
+.chroma .na,
+.chroma .nt,
+.chroma .nd,
+.chroma .no,
+.chroma .nv,
+.chroma .vc,
+.chroma .vg,
+.chroma .vi,
+.chroma .vm {
+  color: var(--sk-syn-attr);
+}
+
+/* Operators & punctuation */
+.chroma .o,
+.chroma .p {
+  color: var(--sk-syn-op);
+}
+
+/* Diff */
+.chroma .gd {
+  color: var(--sk-syn-del);
+  background: var(--sk-syn-del-bg);
+}
+
+.chroma .gi {
+  color: var(--sk-syn-ins);
+  background: var(--sk-syn-ins-bg);
+}
+
+.chroma .gh,
+.chroma .gu,
+.chroma .gs {
+  font-weight: 600;
+}
+
+.chroma .ge {
+  font-style: italic;
+}

@@ -1,0 +1,74 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F6F3EC">
+{{- $pageTitle := .Site.Title -}}
+{{- if not .IsHome -}}{{- $pageTitle = printf "%s · %s" .Title .Site.Title -}}{{- end -}}
+<title>{{ $pageTitle }}</title>
+<link rel="canonical" href="{{ .Permalink }}">
+{{- $desc := .Description | default .Site.Params.subtitle | default .Site.Params.description -}}
+{{- with $desc -}}
+<meta name="description" content="{{ . | plainify | truncate 160 }}">
+{{- end -}}
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with $desc -}}
+<meta property="og:description" content="{{ . | plainify | truncate 160 }}">
+{{- end -}}
+{{- $ogImg := .Params.cover | default .Params.image | default .Site.Params.og_image | default "" -}}
+{{- if $ogImg -}}
+  {{- $ogURL := $ogImg -}}
+  {{- if not (or (hasPrefix $ogImg "http://") (hasPrefix $ogImg "https://") (hasPrefix $ogImg "//")) -}}
+    {{- $ogURL = strings.TrimPrefix "/" $ogImg | absURL -}}
+  {{- end -}}
+<meta property="og:image" content="{{ $ogURL }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- else -}}
+<meta name="twitter:card" content="summary">
+{{- end -}}
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+{{- with .OutputFormats.Get "RSS" -}}
+<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ $.Site.Title }}">
+{{- end -}}
+<script>
+(function(){
+  try {
+    var s = localStorage.getItem('songke-theme');
+    var d = {{ .Site.Params.defaultTheme | default "light" | jsonify }};
+    var t = (s === 'dark' || s === 'light') ? s : (d === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : d);
+    if (t !== 'dark' && t !== 'light') t = 'light';
+    document.documentElement.dataset.theme = t;
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? '#171817' : '#F6F3EC');
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+  }
+})();
+</script>
+{{- $fontMode := .Site.Params.fonts.mode | default "cdn" -}}
+{{- $fontURL := .Site.Params.fonts.url | default "https://fonts.googleapis.cn/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&display=swap" -}}
+{{- if eq $fontMode "cdn" -}}
+  {{- if strings.Contains $fontURL "fonts.googleapis.cn" -}}
+<link rel="preconnect" href="https://fonts.googleapis.cn" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin>
+  {{- else if strings.Contains $fontURL "fonts.googleapis.com" -}}
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {{- end -}}
+<link rel="stylesheet" href="{{ $fontURL }}">
+{{- else if and (eq $fontMode "self") $fontURL -}}
+<link rel="stylesheet" href="{{ $fontURL | relURL }}">
+{{- end -}}
+{{- $css := slice
+  (resources.Get "css/tokens.css")
+  (resources.Get "css/base.css")
+  (resources.Get "css/layout.css")
+  (resources.Get "css/home.css")
+  (resources.Get "css/prose.css")
+  (resources.Get "css/article.css")
+  (resources.Get "css/syntax.css")
+  (resources.Get "css/interactions.css")
+  (resources.Get "css/pages.css")
+  | resources.Concat "css/songke.css" | resources.Minify | resources.Fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

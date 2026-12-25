@@ -1,0 +1,75 @@
+{{- $brand := .Site.Params.brand | default .Site.Title -}}
+{{- $seal := .Site.Params.seal | default (substr $brand 0 1) -}}
+{{- $menu := .Site.Menus.main -}}
+<header class="sk-header">
+  <div class="sk-shell sk-header-inner">
+    <a class="sk-brand" href="{{ .Site.Home.RelPermalink }}">
+      <span class="sk-seal-mark" aria-hidden="true">{{ $seal }}</span>
+      <span>{{ $brand }}</span>
+    </a>
+    <div class="sk-header-right">
+      <nav class="sk-nav" aria-label="主导航">
+        {{- if $menu -}}
+          {{- range $menu -}}
+            {{- $isActive := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (and (eq .URL "/") $.IsHome) -}}
+            <a class="sk-nav-link" href="{{ .URL }}"{{ if $isActive }} aria-current="page"{{ end }}>{{ .Name }}</a>
+          {{- end -}}
+        {{- else if .Site.Params.menu -}}
+          {{- range .Site.Params.menu -}}
+            {{- $href := .URL -}}
+            {{- if not (or (hasPrefix .URL "http://") (hasPrefix .URL "https://") (hasPrefix .URL "//")) -}}
+              {{- $href = strings.TrimPrefix "/" .URL | relLangURL -}}
+            {{- end -}}
+            <a class="sk-nav-link" href="{{ $href }}"{{ if eq $.RelPermalink $href }} aria-current="page"{{ end }}>{{ .Name }}</a>
+          {{- end -}}
+        {{- end -}}
+      </nav>
+      <div class="sk-header-actions">
+        <a class="sk-search-trigger" href="{{ "search/" | relLangURL }}" data-search-trigger aria-label="全文检索（⌘K）" title="全文检索（Cmd/Ctrl+K）">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <span class="sk-search-label">检索</span>
+          <span class="sk-search-kbd" aria-hidden="true">⌘K</span>
+        </a>
+        <button class="sk-theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="切换至松烟夜读" title="切换至松烟夜读">
+          <svg class="sk-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="sk-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button class="sk-menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="sk-mobile-drawer" aria-label="打开导航菜单">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="sk-mobile-drawer" class="sk-mobile-drawer" data-mobile-drawer hidden>
+    <nav class="sk-shell sk-mobile-nav" aria-label="移动端导航">
+      {{- if $menu -}}
+        {{- range $menu -}}
+          {{- $isActive := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (and (eq .URL "/") $.IsHome) -}}
+          <a class="sk-mobile-nav-link" href="{{ .URL }}"{{ if $isActive }} aria-current="page"{{ end }}>
+            <span>{{ .Name }}</span>
+          </a>
+        {{- end -}}
+      {{- else if .Site.Params.menu -}}
+        {{- range .Site.Params.menu -}}
+          {{- $href := .URL -}}
+          {{- if not (or (hasPrefix .URL "http://") (hasPrefix .URL "https://") (hasPrefix .URL "//")) -}}
+            {{- $href = strings.TrimPrefix "/" .URL | relLangURL -}}
+          {{- end -}}
+          <a class="sk-mobile-nav-link" href="{{ $href }}"{{ if eq $.RelPermalink $href }} aria-current="page"{{ end }}>
+            <span>{{ .Name }}</span>
+          </a>
+        {{- end -}}
+      {{- end -}}
+    </nav>
+  </div>
+</header>

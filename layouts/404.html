@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="sk-404">
+  <div class="sk-double-rule" aria-hidden="true"></div>
+  <div class="sk-404-body">
+    <span class="sk-seal-mark sk-404-seal" aria-hidden="true">阙</span>
+    <h1 class="sk-404-code sk-tabular">404</h1>
+    <p class="sk-404-title">寻页未得</p>
+    <p class="sk-404-copy">所求篇章或许已迁徙或暂未刊刻，可返回文录首页，或按下 ⌘K 检索全站。</p>
+    <div class="sk-404-actions">
+      <a class="sk-page-link" href="{{ .Site.Home.RelPermalink }}">← 返回文录首页</a>
+      <a class="sk-page-link" href="{{ "search/" | relLangURL }}" data-search-trigger>检索站内文录</a>
+    </div>
+  </div>
+</section>
+{{ end }}

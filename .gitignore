@@ -1,0 +1,9 @@
+public/
+resources/
+.hugo_build.lock
+.tmp-check/
+exampleSite/public/
+exampleSite/resources/
+exampleSite/.hugo_build.lock
+.DS_Store
+Thumbs.db

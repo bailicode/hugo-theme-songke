@@ -1,0 +1,6 @@
+{{- $dest := .Destination -}}
+{{- $src := $dest -}}
+{{- if not (or (hasPrefix $dest "http://") (hasPrefix $dest "https://") (hasPrefix $dest "//") (hasPrefix $dest "data:")) -}}
+  {{- $src = strings.TrimPrefix "/" $dest | relURL -}}
+{{- end -}}
+<img class="sk-prose-img" src="{{ $src }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async" data-lightbox-img>

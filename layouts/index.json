@@ -1,0 +1,30 @@
+{{- $mainSections := .Site.Params.mainSections | default (slice "posts") -}}
+{{- $pages := where .Site.RegularPages "Section" "in" $mainSections -}}
+{{- $items := slice -}}
+{{- range $pages -}}
+  {{- $rawCover := .Params.cover | default .Params.image | default "" -}}
+  {{- $cover := "" -}}
+  {{- if $rawCover -}}
+    {{- if or (hasPrefix $rawCover "http://") (hasPrefix $rawCover "https://") (hasPrefix $rawCover "//") -}}
+      {{- $cover = $rawCover -}}
+    {{- else -}}
+      {{- $cover = strings.TrimPrefix "/" $rawCover | relURL -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $summary := (.Description | default .Plain) | plainify | htmlUnescape | htmlUnescape | replaceRE "\\s+" " " | replaceRE "^ | $" "" | truncate 140 | htmlUnescape -}}
+  {{- $items = $items | append (dict
+    "title" .Title
+    "permalink" .RelPermalink
+    "date" (.Date.Format "2006-01-02")
+    "lastmod" (.Lastmod.Format "2006-01-02")
+    "year" (.Date.Format "2006")
+    "categories" (.Params.categories | default (slice))
+    "tags" (.Params.tags | default (slice))
+    "summary" $summary
+    "readingTime" .ReadingTime
+    "wordCount" .WordCount
+    "cover" $cover
+    "featured" (.Params.featured | default false)
+  ) -}}
+{{- end -}}
+{{- $items | jsonify -}}

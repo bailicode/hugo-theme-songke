@@ -1,0 +1,22 @@
+{{ define "main" }}
+<section class="sk-page-head">
+  <div class="sk-double-rule" aria-hidden="true"></div>
+  <div class="sk-archive-eyebrow">
+    <a class="sk-article-back" href="{{ .Site.Home.RelPermalink }}">← 返回首页</a>
+  </div>
+  <h1 class="sk-page-title">{{ .Title | default "站内检索" }}</h1>
+  <p class="sk-page-subtitle">支持多关键词空格组合检索标题、分类、标签与摘要。</p>
+</section>
+
+<div class="sk-search-inline" data-search-inline data-index-url="{{ "index.json" | relURL }}">
+  <div class="sk-search-bar">
+    <svg class="sk-search-bar-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m20 20-3.5-3.5"></path>
+    </svg>
+    <input class="sk-search-input" type="search" data-search-inline-input placeholder="输入关键词，例如 k8s dns 或 golang…" autocomplete="off" spellcheck="false" aria-label="站内检索关键词">
+  </div>
+  <p class="sk-search-inline-meta sk-tabular" data-search-inline-count>输入关键词检索全部文录</p>
+  <ul class="sk-search-results" data-search-inline-results role="list"></ul>
+</div>
+{{ end }}

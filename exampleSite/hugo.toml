@@ -1,0 +1,72 @@
+baseURL = "https://bailicode.github.io/hugo-theme-songke/"
+languageCode = "zh-CN"
+title = "宋刻 · SongKe"
+themesDir = "../.."
+theme = "hugo-theme-songke"
+hasCJKLanguage = true
+paginate = 10
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  series = "series"
+
+[menu]
+  [[menu.main]]
+    name = "文录"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    name = "分类"
+    url = "/categories/"
+    weight = 20
+  [[menu.main]]
+    name = "标签"
+    url = "/tags/"
+    weight = 30
+  [[menu.main]]
+    name = "关于"
+    url = "/about/"
+    weight = 40
+
+[params]
+  brand = "宋刻"
+  seal = "宋"
+  subtitle = "格物致知，器以载道。面向技术写作的东方宋式美学主题。"
+  author = "百里"
+  defaultTheme = "light"
+  mainSections = ["posts"]
+  github = "https://github.com/bailicode/hugo-theme-songke"
+
+[params.fonts]
+  mode = "cdn" # "cdn" | "self" | "system"
+  url = "https://fonts.googleapis.cn/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&display=swap"
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = true
+    lineNos = false
+    tabWidth = 4
+
+[related]
+  includeNewer = true
+  threshold = 60
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 80
+  [[related.indices]]
+    name = "categories"
+    weight = 60
+  [[related.indices]]
+    name = "date"
+    weight = 10

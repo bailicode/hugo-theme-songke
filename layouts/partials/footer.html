@@ -1,0 +1,21 @@
+<footer class="sk-footer">
+  <div class="sk-shell">
+    <div class="sk-double-rule" aria-hidden="true"></div>
+    <div class="sk-footer-inner">
+      <div class="sk-footer-colophon">
+        <span class="sk-footer-seal">{{ .Site.Params.brand | default .Site.Title }}</span>
+        <span class="sk-footer-sep" aria-hidden="true">·</span>
+        <span class="sk-tabular">© {{ now.Year }} {{ .Site.Params.author | default .Site.Title }}</span>
+      </div>
+      <div class="sk-footer-links">
+        {{- with .Site.Params.github -}}
+        <a href="{{ . }}" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <span class="sk-footer-sep" aria-hidden="true">·</span>
+        {{- end -}}
+        <a href="{{ "index.xml" | relURL }}">RSS</a>
+        <span class="sk-footer-sep" aria-hidden="true">·</span>
+        <span><a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> / <a href="https://github.com/bailicode/hugo-theme-songke" rel="noopener noreferrer" target="_blank">SongKe</a></span>
+      </div>
+    </div>
+  </div>
+</footer>

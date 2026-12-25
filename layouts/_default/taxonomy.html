@@ -1,0 +1,66 @@
+{{ define "main" }}
+{{- $parentLabel := "全部分类" -}}
+{{- $parentURL := "categories/" | relLangURL -}}
+{{- if eq .Data.Plural "tags" -}}
+  {{- $parentLabel = "全部标签" -}}
+  {{- $parentURL = "tags/" | relLangURL -}}
+{{- else if eq .Data.Plural "series" -}}
+  {{- $parentLabel = "全部系列" -}}
+  {{- $parentURL = "series/" | relLangURL -}}
+{{- end -}}
+
+<section class="sk-page-head">
+  <div class="sk-double-rule" aria-hidden="true"></div>
+  <div class="sk-archive-eyebrow">
+    <a class="sk-article-back" href="{{ $parentURL }}">← {{ $parentLabel }}</a>
+  </div>
+  <h1 class="sk-page-title">{{ if eq .Data.Plural "tags" }}#{{ end }}{{ .Title }}</h1>
+  <p class="sk-page-subtitle sk-tabular">共 {{ len .Pages }} 篇</p>
+</section>
+
+{{- $paginator := .Paginate .Pages -}}
+<ol class="sk-catalogue">
+  {{- range $paginator.Pages -}}
+    {{- $item := . -}}
+    {{- $cover := .Params.cover | default .Params.image | default "" -}}
+    {{- $summary := (.Description | default .Plain) | plainify | htmlUnescape | htmlUnescape | replaceRE "\\s+" " " | replaceRE "^ | $" "" | truncate 130 | htmlUnescape -}}
+  <li class="sk-catalogue-item{{ if $cover }} sk-catalogue-item--has-cover{{ end }}">
+    <time class="sk-cat-date sk-tabular" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006·01·02" }}</time>
+    <div class="sk-cat-body">
+      <h2 class="sk-cat-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{- with $summary -}}
+      <p class="sk-cat-excerpt">{{ . }}</p>
+      {{- end -}}
+      <div class="sk-cat-meta">
+        {{- with .Params.categories -}}
+          <span class="sk-cat-cat">{{ delimit (first 2 .) " / " }}</span>
+          {{- if gt $item.ReadingTime 0 -}}<span class="sk-meta-sep" aria-hidden="true">·</span>{{- end -}}
+        {{- end -}}
+        {{- if gt .ReadingTime 0 -}}<span class="sk-tabular">约 {{ .ReadingTime }} 分钟</span>{{- end -}}
+      </div>
+    </div>
+    {{- with $cover -}}
+    <a class="sk-cover-link sk-cat-thumb" href="{{ $item.RelPermalink }}" aria-hidden="true" tabindex="-1">
+      {{- partial "post-cover.html" (dict "src" . "alt" "" "size" "sm") -}}
+    </a>
+    {{- end -}}
+  </li>
+  {{- end -}}
+</ol>
+
+{{- if gt $paginator.TotalPages 1 -}}
+<nav class="sk-pagination" aria-label="分页导航">
+  {{- if $paginator.HasPrev -}}
+    <a class="sk-page-link" href="{{ $paginator.Prev.URL }}">← 上一卷</a>
+  {{- else -}}
+    <span class="sk-page-link sk-page-link--disabled" aria-disabled="true">← 上一卷</span>
+  {{- end -}}
+  <span class="sk-page-indicator sk-tabular">第 {{ $paginator.PageNumber }} / {{ $paginator.TotalPages }} 卷</span>
+  {{- if $paginator.HasNext -}}
+    <a class="sk-page-link" href="{{ $paginator.Next.URL }}">下一卷 →</a>
+  {{- else -}}
+    <span class="sk-page-link sk-page-link--disabled" aria-disabled="true">下一卷 →</span>
+  {{- end -}}
+</nav>
+{{- end -}}
+{{ end }}

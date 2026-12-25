@@ -1,0 +1,325 @@
+/* SongKe Layout: Shell, Sticky Frosted Header, Mobile Drawer, Colophon Footer */
+.sk-shell {
+  width: 100%;
+  max-width: var(--sk-max-width);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.sk-main {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 72px;
+}
+
+/* Sticky frosted header */
+.sk-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--sk-bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--sk-border);
+}
+
+.sk-header-inner {
+  min-height: var(--sk-header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.sk-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: var(--sk-ink);
+  font-family: var(--sk-font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.sk-brand:hover {
+  color: var(--sk-ink);
+}
+
+/* Vermilion woodblock seal */
+.sk-seal-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  background-color: var(--sk-seal);
+  color: var(--sk-seal-ink);
+  font-family: var(--sk-font-serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  box-shadow: inset 0 0 0 1px rgba(246, 243, 236, 0.38);
+  transition: transform 220ms var(--sk-ease);
+}
+
+.sk-seal-mark::after {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  border: 0.75px solid rgba(246, 243, 236, 0.42);
+  border-radius: 1.5px;
+  pointer-events: none;
+}
+
+.sk-brand:hover .sk-seal-mark {
+  transform: translateY(-1px);
+}
+
+.sk-header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.sk-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.sk-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--sk-header-h);
+  font-size: 0.94rem;
+  color: var(--sk-muted);
+  white-space: nowrap;
+  transition: color 180ms var(--sk-ease);
+}
+
+.sk-nav-link:hover {
+  color: var(--sk-ink);
+}
+
+.sk-nav-link[aria-current="page"] {
+  color: var(--sk-ink);
+  font-weight: 500;
+}
+
+.sk-nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background-color: var(--sk-accent);
+}
+
+.sk-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sk-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-sm);
+  background: var(--sk-surface);
+  color: var(--sk-muted);
+  font-size: 0.84rem;
+  white-space: nowrap;
+  transition: border-color 180ms var(--sk-ease), color 180ms var(--sk-ease), background-color 180ms var(--sk-ease);
+}
+
+.sk-search-trigger:hover {
+  border-color: var(--sk-border-strong);
+  color: var(--sk-ink);
+  background: var(--sk-surface-hover);
+}
+
+.sk-search-kbd {
+  font-family: var(--sk-font-mono);
+  font-size: 0.72rem;
+  color: var(--sk-faint);
+  padding-left: 2px;
+}
+
+.sk-theme-toggle,
+.sk-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-sm);
+  background: var(--sk-surface);
+  color: var(--sk-ink-soft);
+  cursor: pointer;
+  transition: border-color 180ms var(--sk-ease), color 180ms var(--sk-ease), background-color 180ms var(--sk-ease);
+}
+
+.sk-theme-toggle:hover,
+.sk-menu-toggle:hover {
+  border-color: var(--sk-border-strong);
+  color: var(--sk-ink);
+  background: var(--sk-surface-hover);
+}
+
+/* Toggle icon visibility driven strictly by html[data-theme] */
+.sk-theme-toggle .sk-icon-sun {
+  display: none;
+}
+
+.sk-theme-toggle .sk-icon-moon {
+  display: block;
+}
+
+html[data-theme="dark"] .sk-theme-toggle .sk-icon-sun {
+  display: block;
+}
+
+html[data-theme="dark"] .sk-theme-toggle .sk-icon-moon {
+  display: none;
+}
+
+.sk-menu-toggle {
+  display: none;
+}
+
+/* Mobile drawer */
+.sk-mobile-drawer {
+  border-top: 1px solid var(--sk-border);
+  background: var(--sk-bg);
+  box-shadow: var(--sk-shadow-drawer);
+}
+
+.sk-mobile-drawer[hidden] {
+  display: none;
+}
+
+.sk-mobile-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0 14px;
+}
+
+.sk-mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--sk-border);
+  color: var(--sk-ink-soft);
+  font-size: 0.96rem;
+}
+
+.sk-mobile-nav-link:last-child {
+  border-bottom: none;
+}
+
+.sk-mobile-nav-link[aria-current="page"] {
+  color: var(--sk-accent);
+  font-weight: 500;
+}
+
+/* Colophon footer */
+.sk-footer {
+  margin-top: auto;
+  padding-bottom: 36px;
+}
+
+.sk-footer-inner {
+  padding-top: 22px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: var(--sk-muted);
+}
+
+.sk-footer-colophon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sk-footer-seal {
+  font-family: var(--sk-font-serif);
+  color: var(--sk-ink);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.sk-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sk-footer-links a {
+  color: var(--sk-muted);
+}
+
+.sk-footer-links a:hover {
+  color: var(--sk-accent);
+}
+
+.sk-footer-sep {
+  color: var(--sk-faint);
+}
+
+@media (max-width: 720px) {
+  .sk-nav {
+    display: none;
+  }
+
+  .sk-menu-toggle {
+    display: inline-flex;
+  }
+
+  .sk-search-label,
+  .sk-search-kbd {
+    display: none;
+  }
+
+  .sk-search-trigger {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .sk-shell {
+    padding: 0 18px;
+  }
+
+  .sk-header-inner {
+    min-height: 58px;
+  }
+
+  .sk-main {
+    padding-bottom: 52px;
+  }
+}

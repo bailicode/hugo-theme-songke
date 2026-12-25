@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode | default "zh-CN" }}" data-theme="{{ .Site.Params.defaultTheme | default "light" }}">
+<head>
+  {{- partial "head.html" . -}}
+</head>
+<body>
+  <a class="sk-skip-link" href="#sk-main-content">跳至正文</a>
+  {{- block "readingProgress" . }}{{ end -}}
+  {{- partial "header.html" . -}}
+  <main id="sk-main-content" class="sk-main" tabindex="-1">
+    <div class="sk-shell{{- block "shellClass" . }}{{ end -}}">
+      {{- block "main" . }}{{ end -}}
+    </div>
+  </main>
+  {{- partial "footer.html" . -}}
+  {{- partial "search-modal.html" . -}}
+  {{- $js := slice
+    (resources.Get "js/theme.js")
+    (resources.Get "js/home-filter.js")
+    (resources.Get "js/toc.js")
+    (resources.Get "js/code-blocks.js")
+    (resources.Get "js/lightbox.js")
+    (resources.Get "js/search.js")
+    (resources.Get "js/main.js")
+    | resources.Concat "js/songke.js" | resources.Minify | resources.Fingerprint -}}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+  {{- if .IsPage -}}
+    {{- partial "article-enhancements.html" . -}}
+  {{- end -}}
+</body>
+</html>

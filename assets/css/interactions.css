@@ -1,0 +1,219 @@
+/* SongKe Interactions: Image Lightbox, Mermaid Diagrams, KaTeX Math */
+
+/* Song-framed Lightbox */
+.sk-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px 64px;
+  background: rgba(18, 19, 18, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.sk-lightbox[hidden] {
+  display: none;
+}
+
+.sk-lightbox:not([hidden]) {
+  animation: skFadeIn 160ms var(--sk-ease);
+}
+
+.sk-lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  max-width: 1200px;
+  overflow: auto;
+}
+
+.sk-lightbox-frame {
+  padding: 6px;
+  border: 1px solid rgba(232, 227, 217, 0.22);
+  border-radius: var(--sk-radius-sm);
+  background: rgba(28, 30, 28, 0.72);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.sk-lightbox-img {
+  display: block;
+  max-width: min(90vw, 1120px);
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+  transition: transform 260ms var(--sk-ease);
+}
+
+.sk-lightbox-img.is-zoomed {
+  max-width: none;
+  max-height: none;
+  transform: scale(1.45);
+  transform-origin: center center;
+  cursor: zoom-out;
+}
+
+.sk-lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 102;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(232, 227, 217, 0.28);
+  border-radius: var(--sk-radius-sm);
+  background: rgba(28, 30, 28, 0.72);
+  color: #E8E3D9;
+  cursor: pointer;
+  transition: border-color 160ms var(--sk-ease), background-color 160ms var(--sk-ease);
+}
+
+.sk-lightbox-close:hover {
+  border-color: rgba(232, 227, 217, 0.6);
+  background: rgba(44, 46, 43, 0.9);
+}
+
+.sk-lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 102;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(232, 227, 217, 0.22);
+  border-radius: var(--sk-radius-sm);
+  background: rgba(28, 30, 28, 0.68);
+  color: #E8E3D9;
+  cursor: pointer;
+  transition: border-color 160ms var(--sk-ease), background-color 160ms var(--sk-ease);
+}
+
+.sk-lightbox-nav:hover {
+  border-color: rgba(232, 227, 217, 0.6);
+  background: rgba(44, 46, 43, 0.9);
+}
+
+.sk-lightbox-nav[hidden] {
+  display: none;
+}
+
+.sk-lightbox-nav--prev {
+  left: 20px;
+}
+
+.sk-lightbox-nav--next {
+  right: 20px;
+}
+
+.sk-lightbox-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 101;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  color: rgba(232, 227, 217, 0.88);
+  font-size: 0.86rem;
+  pointer-events: none;
+}
+
+.sk-lightbox-caption {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sk-lightbox-counter {
+  flex-shrink: 0;
+  font-family: var(--sk-font-mono);
+  font-size: 0.8rem;
+  color: rgba(232, 227, 217, 0.68);
+}
+
+/* Mermaid diagrams */
+.sk-mermaid {
+  margin: 1.65em 0;
+  padding: 20px 16px;
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius);
+  background: var(--sk-surface);
+  overflow-x: auto;
+  text-align: center;
+}
+
+.sk-mermaid svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.sk-mermaid-src {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  text-align: left;
+  font-family: var(--sk-font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--sk-muted);
+  white-space: pre;
+}
+
+/* KaTeX math display */
+.sk-prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 6px;
+  margin: 1.4em 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sk-prose .katex {
+  font-size: 1.06em;
+  color: var(--sk-ink);
+}
+
+@media (max-width: 640px) {
+  .sk-lightbox {
+    padding: 60px 12px 56px;
+  }
+
+  .sk-lightbox-nav {
+    width: 34px;
+    height: 40px;
+  }
+
+  .sk-lightbox-nav--prev {
+    left: 10px;
+  }
+
+  .sk-lightbox-nav--next {
+    right: 10px;
+  }
+
+  .sk-lightbox-bar {
+    padding: 10px 16px;
+  }
+}
