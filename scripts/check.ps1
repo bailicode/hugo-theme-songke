@@ -207,14 +207,16 @@ try {
     "data-search-input",
     "sk-skip-link",
     "rel=canonical",
-    "og:title"
+    "og:title",
+    "data-back-top"
   )
   Assert-HtmlContains -Path (Join-Path $ExampleDest "posts/index.html") -Label "exampleSite archive" -Tokens @(
     "sk-archive-year",
     "sk-year-nav",
     "sk-archive-row--has-cover",
     "sk-archive-thumb",
-    "/hugo-theme-songke/images/demo-cover.svg"
+    "/hugo-theme-songke/images/demo-cover.svg",
+    "data-back-top"
   )
   $exCatPages = Get-ChildItem (Join-Path $ExampleDest "categories") -Recurse -Filter "index.html" -ErrorAction SilentlyContinue
   $exCatWithCover = $exCatPages | Where-Object { (Get-Content $_.FullName -Raw -Encoding UTF8) -match 'sk-cover-frame' }
@@ -226,10 +228,12 @@ try {
     throw "exampleSite/index.html missing uncovered catalogue item class sk-catalogue-item"
   }
   Assert-HtmlContains -Path (Join-Path $ExampleDest "categories/index.html") -Label "exampleSite categories" -Tokens @(
-    "sk-category-grid"
+    "sk-category-grid",
+    "data-back-top"
   )
   Assert-HtmlContains -Path (Join-Path $ExampleDest "tags/index.html") -Label "exampleSite tags" -Tokens @(
-    "data-tag-filter"
+    "data-tag-filter",
+    "data-back-top"
   )
   Assert-HtmlContains -Path (Join-Path $ExampleDest "404.html") -Label "exampleSite 404" -Tokens @(
     "sk-404",
@@ -248,6 +252,11 @@ try {
     "sk-heading-anchor",
     "chroma"
   )
+  $exArticleRaw = Get-Content (Join-Path $ExampleDest "posts/songke-typography-specimen/index.html") -Raw -Encoding UTF8
+  $exBackTopCount = ([regex]::Matches($exArticleRaw, 'data-back-top')).Count
+  if ($exBackTopCount -ne 1) {
+    throw "exampleSite article expected exactly 1 data-back-top, got $exBackTopCount"
+  }
   Assert-HtmlNotContains -Path (Join-Path $ExampleDest "posts/songke-typography-specimen/index.html") -Label "exampleSite article coverless" -Tokens @(
     "sk-article-cover",
     "sk-cover-frame"
@@ -307,19 +316,23 @@ try {
       "data-search-input",
       "sk-skip-link",
       "rel=canonical",
-      "og:title"
+      "og:title",
+      "data-back-top"
     )
     Assert-HtmlContains -Path (Join-Path $RealDest "posts/index.html") -Label "real-site archive" -Tokens @(
       "sk-archive-year",
       "sk-year-nav",
       "year-2026",
-      "year-2020"
+      "year-2020",
+      "data-back-top"
     )
     Assert-HtmlContains -Path (Join-Path $RealDest "categories/index.html") -Label "real-site categories" -Tokens @(
-      "sk-category-grid"
+      "sk-category-grid",
+      "data-back-top"
     )
     Assert-HtmlContains -Path (Join-Path $RealDest "tags/index.html") -Label "real-site tags" -Tokens @(
-      "data-tag-filter"
+      "data-tag-filter",
+      "data-back-top"
     )
     Assert-HtmlContains -Path (Join-Path $RealDest "404.html") -Label "real-site 404" -Tokens @(
       "sk-404",
@@ -336,6 +349,11 @@ try {
       "sk-post-nav",
       "chroma"
     )
+    $realArticleRaw = Get-Content (Join-Path $RealDest "grafana-loki-complete-guide/index.html") -Raw -Encoding UTF8
+    $realBackTopCount = ([regex]::Matches($realArticleRaw, 'data-back-top')).Count
+    if ($realBackTopCount -ne 1) {
+      throw "real-site loki article expected exactly 1 data-back-top, got $realBackTopCount"
+    }
     Assert-HtmlNotContains -Path (Join-Path $RealDest "posts/index.html") -Label "real-site archive uncovered" -Tokens @(
       "sk-archive-row--has-cover"
     )

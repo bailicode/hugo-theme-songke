@@ -36,7 +36,6 @@
     const progressFill = document.querySelector("[data-reading-progress-fill]");
     const percentEl = document.querySelector("[data-toc-percent]");
     const currentEl = document.querySelector("[data-toc-current]");
-    const backTopBtn = document.querySelector("[data-back-top]");
     const mobileToggle = document.querySelector("[data-toc-mobile-toggle]");
     const mobilePanel = document.querySelector("[data-toc-mobile-panel]");
     const navs = Array.from(document.querySelectorAll("[data-toc-nav]"));
@@ -89,13 +88,6 @@
       });
       mobilePanel.querySelectorAll('a[href^="#"]').forEach((link) => {
         link.addEventListener("click", () => setMobileOpen(false));
-      });
-    }
-
-    if (backTopBtn) {
-      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      backTopBtn.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
       });
     }
 
@@ -155,9 +147,6 @@
       }
       if (percentEl) {
         percentEl.textContent = `${Math.round(progress * 100)}%`;
-      }
-      if (backTopBtn) {
-        backTopBtn.hidden = docY < 480;
       }
 
       if (tocEntries.length > 0) {

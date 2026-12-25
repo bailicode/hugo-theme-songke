@@ -39,8 +39,39 @@
     });
   }
 
+  function initBackToTop() {
+    const backTopBtn = document.querySelector("[data-back-top]");
+    if (!backTopBtn) return;
+
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let ticking = false;
+
+    function updateVisibility() {
+      ticking = false;
+      const docY = window.scrollY || window.pageYOffset || 0;
+      backTopBtn.hidden = docY < 360;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateVisibility);
+      }
+    }
+
+    backTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+    });
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    updateVisibility();
+  }
+
   function init() {
     initMobileDrawer();
+    initBackToTop();
   }
 
   if (document.readyState === "loading") {
