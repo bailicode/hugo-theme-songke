@@ -49,3 +49,18 @@
 - **交付状态**：`T1`–`T6` 共 6 项切片全部 `[x]` 完成，遗留项：无。
 - **终验门禁**：`scripts/check.ps1` 退出码 `0`（0 WARN / 0 ERROR），覆盖开源演示站 `exampleSite`（4 篇）与只读挂载真实博客 `bailicode.github.io`（255 篇非草稿）。
 - **永久护栏清单**：零 Sass / 零 `toCSS` / 零 `pagerSize` 静态检查；9 个原生 JS `node --check` 语法检查；`theme.toml` / `README.md` / `LICENSE` / `CHANGELOG.md` 齐全性检查；`index.json` schema 与零 HTML 双重转义实体断言；子路径（`/hugo-theme-songke/`）封面图与导航防重复前缀断言；正反向按需 Mermaid/KaTeX 加载与 Mermaid 无双重转义断言；`sk-skip-link` / `rel=canonical` / `og:title` 断言。
+
+### [2026-12-25] 修复目录侧栏渲染图片 Bug（`toc-html.html` + `Assert-TocClean`）
+- **根因**：Markdown 中图片后紧接 `---`（未空行，如 `colab-llama-cpp-tunnel.md` 的 `![star](...)\n![tihu](...)\n---`）会被 CommonMark/Goldmark 解析为 Setext `<h2>` 标题（同理适用于含行内图标的标题），Hugo `.TableOfContents` 会将 `<img>` 原样复制进 `<nav id="TableOfContents">`，导致右侧吸顶目录与移动端目录抽屉显示大图。
+- **修复方案**：新增 `layouts/partials/toc-html.html` 构建期剥离目录中的媒体标签与空链接/空列表项，并在 `single.html` 与 `toc.html` 统一接入；`render-heading.html` 仅在标题含非空纯文本时输出 `#` 锚点；`article.css`（隐藏目录内意外媒体标签）与 `toc.js`（跳过空文本目录项）增加纵深防御。
+- **永久护栏**：在 `scripts/check.ps1` 新增 `Assert-TocClean`，对 `exampleSite` 与 `real-site` 全量构建产物的 `<nav id="TableOfContents">` 扫描，禁止出现 `<img>` / `<picture>` / `<figure>` / `<svg>` / `<video>` / `<audio>` / `<iframe>` 或空 `<a>`。
+
+### [2026-12-25] `[过夜默认决策]` T7 B站/YouTube 静默嵌入与 T8 列表专属封面
+- **T7（视频嵌入与禁自动播放双保险）**：
+  - 同时支持在 Markdown 直接粘贴 B站/YouTube 官方 `<iframe>` 代码（通过 `layouts/partials/prose-content.html` 构建期识别并规范化，需开启 `[markup.goldmark.renderer] unsafe = true`）与 `{{< bilibili >}}` / `{{< youtube >}}` 短代码（无需 `unsafe = true`）；统一走 `layouts/partials/video-embed.html` 渲染为 16:9 宋式装裱容器（`loading="lazy"`）。
+  - 禁自动播放双保险：① 强制剥离原有 `autoplay=*` 并注入 `autoplay=0`；② `allow` 属性显式剔除 `autoplay` 权限。
+  - **永久护栏**：`scripts/check.ps1` 新增 `Assert-VideoEmbedsClean`，断言 `exampleSite/posts/video-embed-demo/` 全部 4 个 `<iframe>` 均为规范化 `.sk-video-iframe`、含 `autoplay=0`、不含 `autoplay=1`、无 `allow="...autoplay..."` 且无 `<!-- raw HTML omitted -->`。
+- **T8（封面仅列表显示、无封面保持原样）**：
+  - 从 `layouts/_default/single.html` 移除 `.sk-article-cover`（同步清理 `assets/css/article.css` 死样式），保留 `head.html` 中的 `og:image` 用于社交分享卡片。
+  - 为 `layouts/_default/list.html`（`/posts/` 编年归档）补齐可选 `.sk-archive-row--has-cover` + `.sk-archive-thumb` 缩略图，无封面条目保持原单行样式；首页、领域快筛与分类/标签列表既有条件渲染保持不变。
+  - **永久护栏**：`scripts/check.ps1` 断言正文页不含 `sk-article-cover`/`sk-cover-frame`，同时断言 `exampleSite` 首页/归档/分类列表含装裱封面，且 `real-site` 无封面归档页不含 `sk-archive-row--has-cover`。

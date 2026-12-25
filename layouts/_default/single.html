@@ -4,12 +4,16 @@
 </div>
 {{ end }}
 
-{{ define "shellClass" }}{{- if and (ne .Params.toc false) (strings.Contains .TableOfContents "<li") }} sk-shell--reading{{- end -}}{{ end }}
+{{ define "shellClass" }}{{- $tocHtml := "" -}}{{- if ne .Params.toc false -}}{{- $tocHtml = partial "toc-html.html" . -}}{{- end -}}{{- if strings.Contains $tocHtml "<a" }} sk-shell--reading{{- end -}}{{ end }}
 
 {{ define "main" }}
 {{- $mainSections := .Site.Params.mainSections | default (slice "posts") -}}
 {{- $isMainPost := in $mainSections .Section -}}
-{{- $hasToc := and (ne .Params.toc false) (strings.Contains .TableOfContents "<li") -}}
+{{- $tocHtml := "" -}}
+{{- if ne .Params.toc false -}}
+  {{- $tocHtml = partial "toc-html.html" . -}}
+{{- end -}}
+{{- $hasToc := strings.Contains $tocHtml "<a" -}}
 {{- $author := .Params.author | default .Site.Params.author -}}
 {{- $related := slice -}}
 {{- if $isMainPost -}}
@@ -68,21 +72,12 @@
       {{- end -}}
     </header>
 
-    {{- with (.Params.cover | default .Params.image) -}}
-    <figure class="sk-article-cover">
-      {{- partial "post-cover.html" (dict "src" . "alt" $.Title "size" "article") -}}
-      {{- with $.Params.coverCaption -}}
-      <figcaption class="sk-cover-caption">{{ . }}</figcaption>
-      {{- end -}}
-    </figure>
-    {{- end -}}
-
     {{- if $hasToc -}}
-      {{- partial "toc.html" (dict "page" . "variant" "mobile") -}}
+      {{- partial "toc.html" (dict "page" . "toc" $tocHtml "variant" "mobile") -}}
     {{- end -}}
 
     <div class="sk-prose" data-prose-content>
-      {{ .Content }}
+      {{ partial "prose-content.html" . }}
     </div>
 
     {{- if $isMainPost -}}
@@ -130,7 +125,7 @@
   </article>
 
   {{- if $hasToc -}}
-    {{- partial "toc.html" (dict "page" . "variant" "desktop") -}}
+    {{- partial "toc.html" (dict "page" . "toc" $tocHtml "variant" "desktop") -}}
   {{- end -}}
 </div>
 

@@ -11,6 +11,8 @@
 | T4 | `[x]` | 技术阅读质感交互套件（素笺/松烟双境代码高亮 + 语言角标 + 一键复制反馈、400+ 行内图片宋式灯箱、按需 Mermaid/KaTeX） | 自动 | 立项 | T3 | `scripts/check.ps1` 全绿（8 个 JS 通过、正反向按需加载与 Mermaid 无双重转义断言通过）；4 组实拍（深色 Mermaid 重绘与复制、FSRS 3 公式零报错与 Python 高亮、32 图灯箱+普通页 0 外链、`exampleSite` Go/Bash/表格）0 控制台报错 |
 | T5 | `[x]` | `Cmd/Ctrl+K` 瞬时全文检索弹层（270 篇实时高亮与键盘导览）+ 编年归档 / 分类专题 / 标签索引 / 关于页与 404 页 | 自动 | 立项 | T2 | `scripts/check.ps1` 全绿（9 个 JS 通过、双站编年/分类/标签/404/检索弹层与 255 篇 `index.json` 断言通过）；4 组实拍（`k8s dns` 高亮弹层+`ArrowDown`、深色 `文录编年` 年份跳转、双栏 `分类专题`、标签 `276→15` 筛选+独立「地图」页+宋刻 `404`）0 控制台报错 |
 | T6 | `[x]` | 全站微动效与响应式/无障碍精雕（含 `prefers-reduced-motion`）+ 开源 `README.md` / `LICENSE` / 迁移配置指南收尾 | 需确认 | 立项 | T4, T5 | 已拍板通过：`scripts/check.ps1` 全绿（含 4 份开源文档、skip-link/canonical/og:title 断言）；修复移动端 `/categories/` 与 `/posts/` 横向溢出并完成 4 组跨站回归实拍（0 控制台报错） |
+| T7 | `[x]` | 支持 B站 / YouTube 官方 `<iframe>` 粘贴自动规范化与 `bilibili` / `youtube` Shortcode（宋式 16:9 装裱容器，默认打开文章绝不自动播放） | 自动 | 插单 | T4 | `scripts/check.ps1` 全绿（`exampleSite/posts/video-embed-demo/` 4 个 `<iframe>` 均规范化、含 `autoplay=0`、无 `autoplay=1`、无 `allow="autoplay"`、无 `raw HTML omitted`）；浏览器实测 1440×900（`725×407`）与 390×844（`324×182`）均 16:9 零溢出，YouTube/B站 iframe 均 `autoplay=0` 且无 `googlevideo` 自动播放请求 |
+| T8 | `[x]` | 封面仅显示在列表（首页头条、首页文录流、领域快筛、文录编年 `/posts/`、分类/标签列表），文章详情页不显示封面，无封面保持纯排版原样 | 自动 | 插单 | T2, T3, T5 | `scripts/check.ps1` 全绿（正文不含 `sk-article-cover`/`sk-cover-frame`；`exampleSite` 首页/归档/分类列表含装裱封面；`real-site` 无封面归档页保持原样）；浏览器实测首页（头条与 `video-embed-demo` 有图、其余 3 篇无图）、`/posts/`（桌面/移动零溢出有图与单行无图并存）、`songke-typography-specimen` 与 `video-embed-demo` 正文 0 封面元素 |
 
 ## 变更说明
 - 后续中途新增任务统一追加到表格末尾（`来源` 填 `插单`），保留原有编号不重排。

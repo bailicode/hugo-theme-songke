@@ -30,6 +30,7 @@ html.sk-theme-transitioning body,
 html.sk-theme-transitioning .sk-header,
 html.sk-theme-transitioning .sk-footer,
 html.sk-theme-transitioning .sk-cover-frame,
+html.sk-theme-transitioning .sk-video-frame,
 html.sk-theme-transitioning .sk-domain-chip,
 html.sk-theme-transitioning .sk-search-trigger,
 html.sk-theme-transitioning .sk-theme-toggle,
@@ -166,7 +167,8 @@ button {
   .sk-post-nav,
   .sk-related,
   .sk-domain-bar,
-  .sk-pagination {
+  .sk-pagination,
+  .sk-video {
     display: none !important;
   }
 

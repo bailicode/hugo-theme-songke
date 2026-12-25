@@ -1,0 +1,92 @@
+{{- $raw := "" -}}
+{{- $bvid := "" -}}
+{{- $aid := "" -}}
+{{- $cid := "" -}}
+{{- $page := "1" -}}
+{{- $danmaku := "0" -}}
+{{- $t := "" -}}
+{{- $title := "Bilibili 视频" -}}
+{{- $caption := "" -}}
+{{- $src := "" -}}
+
+{{- if .IsNamedParams -}}
+  {{- $bvid = trim (string (.Get "bvid" | default "")) " \t\r\n" -}}
+  {{- $aid = trim (string (.Get "aid" | default "")) " \t\r\n" -}}
+  {{- $cid = trim (string (.Get "cid" | default "")) " \t\r\n" -}}
+  {{- $page = trim (string (.Get "p" | default (.Get "page" | default "1"))) " \t\r\n" -}}
+  {{- $danmaku = trim (string (.Get "danmaku" | default "0")) " \t\r\n" -}}
+  {{- $t = trim (string (.Get "t" | default "")) " \t\r\n" -}}
+  {{- $title = trim (string (.Get "title" | default "Bilibili 视频")) " \t\r\n" -}}
+  {{- $caption = trim (string (.Get "caption" | default "")) " \t\r\n" -}}
+  {{- $src = trim (string (.Get "src" | default "")) " \t\r\n" -}}
+  {{- if not (or $src $bvid $aid) -}}
+    {{- $raw = trim (string (.Get "id" | default (.Get "url" | default ""))) " \t\r\n" -}}
+  {{- end -}}
+{{- else -}}
+  {{- $raw = trim (string (.Get 0 | default "")) " \t\r\n" -}}
+  {{- if gt (len .Params) 1 -}}
+    {{- $page = trim (string (.Get 1 | default "1")) " \t\r\n" -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if and (not $src) $raw -}}
+  {{- if gt (len (findRE `(?i)^(?:https?:)?//player\.bilibili\.com/player\.html` $raw)) 0 -}}
+    {{- $src = replace $raw "&amp;" "&" -}}
+  {{- else -}}
+    {{- $bvMatch := findRE `BV[0-9A-Za-z]{10,}` $raw 1 -}}
+    {{- if gt (len $bvMatch) 0 -}}
+      {{- $bvid = index $bvMatch 0 -}}
+    {{- else if gt (len (findRE `(?i)\bav(\d+)` $raw 1)) 0 -}}
+      {{- $avHit := index (findRE `(?i)\bav(\d+)` $raw 1) 0 -}}
+      {{- $aid = replaceRE `(?i)^av(\d+)$` `$1` $avHit -}}
+    {{- else if gt (len (findRE `^\d+$` $raw)) 0 -}}
+      {{- $aid = $raw -}}
+    {{- end -}}
+    {{- $pMatch := findRE `(?i)[?&]p=(\d+)` $raw 1 -}}
+    {{- if and (eq $page "1") (gt (len $pMatch) 0) -}}
+      {{- $page = replaceRE `(?i)^[?&]p=(\d+)$` `$1` (index $pMatch 0) -}}
+    {{- end -}}
+    {{- $tMatch := findRE `(?i)[?&]t=(\d+)` $raw 1 -}}
+    {{- if and (eq $t "") (gt (len $tMatch) 0) -}}
+      {{- $t = replaceRE `(?i)^[?&]t=(\d+)$` `$1` (index $tMatch 0) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $src -}}
+  {{- if hasPrefix $src "//" -}}
+    {{- $src = printf "https:%s" $src -}}
+  {{- else if hasPrefix $src "http://" -}}
+    {{- $src = replaceRE `(?i)^http://` `https://` $src -}}
+  {{- end -}}
+  {{- $src = replaceRE `(?i)([?&])autoplay=[^&]*&` `$1` $src -}}
+  {{- $src = replaceRE `(?i)[?&]autoplay=[^&]*$` `` $src -}}
+  {{- if strings.Contains $src "?" -}}
+    {{- $src = printf "%s&autoplay=0" $src -}}
+  {{- else -}}
+    {{- $src = printf "%s?autoplay=0" $src -}}
+  {{- end -}}
+{{- else if or $bvid $aid -}}
+  {{- $qs := slice "isOutside=true" -}}
+  {{- if $bvid -}}
+    {{- $qs = $qs | append (printf "bvid=%s" $bvid) -}}
+  {{- else -}}
+    {{- $qs = $qs | append (printf "aid=%s" $aid) -}}
+  {{- end -}}
+  {{- if $cid -}}
+    {{- $qs = $qs | append (printf "cid=%s" $cid) -}}
+  {{- end -}}
+  {{- if and $page (ne $page "") -}}
+    {{- $qs = $qs | append (printf "p=%s" $page) -}}
+  {{- end -}}
+  {{- $qs = $qs | append (printf "danmaku=%s" ($danmaku | default "0")) -}}
+  {{- $qs = $qs | append "autoplay=0" -}}
+  {{- if and $t (gt (len (findRE `^\d+$` $t)) 0) -}}
+    {{- $qs = $qs | append (printf "t=%s" $t) -}}
+  {{- end -}}
+  {{- $src = printf "https://player.bilibili.com/player.html?%s" (delimit $qs "&") -}}
+{{- end -}}
+
+{{- if $src -}}
+  {{- partial "video-embed.html" (dict "provider" "bilibili" "src" $src "title" $title "caption" $caption) -}}
+{{- end -}}

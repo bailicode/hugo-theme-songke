@@ -1,0 +1,16 @@
+{{- $provider := .provider | default "video" -}}
+{{- $src := .src | default "" -}}
+{{- $title := .title | default "嵌入视频" -}}
+{{- $caption := .caption | default "" -}}
+{{- if $src -}}
+<figure class="sk-video sk-video--{{ $provider }}" data-video-provider="{{ $provider }}">
+  <div class="sk-video-frame">
+    <div class="sk-video-stage">
+      <iframe class="sk-video-iframe" src="{{ $src }}" title="{{ $title }}" loading="lazy" frameborder="0" scrolling="no" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+  {{- with $caption -}}
+  <figcaption class="sk-video-caption">{{ . }}</figcaption>
+  {{- end -}}
+</figure>
+{{- end -}}

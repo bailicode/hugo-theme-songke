@@ -47,6 +47,8 @@
 
     navs.forEach((nav) => {
       nav.querySelectorAll('a[href^="#"]').forEach((link) => {
+        const label = (link.textContent || "").trim();
+        if (!label) return;
         const href = link.getAttribute("href");
         const heading = resolveHeadingByHash(href);
         if (!heading || !heading.id) return;
@@ -57,7 +59,7 @@
         linksById.get(id).push(link);
         if (!seenIds.has(id)) {
           seenIds.add(id);
-          tocEntries.push({ id, el: heading, label: (link.textContent || "").trim() });
+          tocEntries.push({ id, el: heading, label });
         }
       });
     });

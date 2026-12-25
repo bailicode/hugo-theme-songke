@@ -1,1 +1,2 @@
-<h{{ .Level }} id="{{ .Anchor | safeURL }}" class="sk-heading">{{ .Text | safeHTML }}{{- if and (ge .Level 2) (le .Level 4) }}<a class="sk-heading-anchor" href="#{{ .Anchor | safeURL }}" aria-label="定位到此小节">#</a>{{- end }}</h{{ .Level }}>
+{{- $hasText := ne (trim (.Text | plainify) " \t\r\n") "" -}}
+<h{{ .Level }} id="{{ .Anchor | safeURL }}" class="sk-heading">{{ .Text | safeHTML }}{{- if and $hasText (ge .Level 2) (le .Level 4) }}<a class="sk-heading-anchor" href="#{{ .Anchor | safeURL }}" aria-label="定位到此小节">#</a>{{- end }}</h{{ .Level }}>

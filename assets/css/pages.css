@@ -435,6 +435,17 @@
   white-space: nowrap;
 }
 
+.sk-archive-row--has-cover {
+  grid-template-columns: 64px minmax(0, 1fr) auto 96px;
+  align-items: center;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.sk-archive-thumb {
+  width: 96px;
+}
+
 /* Categories directory grid */
 .sk-category-grid {
   display: grid;
@@ -637,6 +648,17 @@
 
   .sk-archive-cat {
     grid-column: 2;
+  }
+
+  .sk-archive-row--has-cover {
+    grid-template-columns: 54px minmax(0, 1fr) 80px;
+    align-items: start;
+  }
+
+  .sk-archive-thumb {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    width: 80px;
   }
 
   .sk-category-grid {

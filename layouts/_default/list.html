@@ -43,11 +43,22 @@
   </div>
   <ol class="sk-archive-list">
     {{- range .Pages -}}
-    <li class="sk-archive-row">
+      {{- $item := . -}}
+      {{- $cover := .Params.cover | default .Params.image | default "" -}}
+    <li class="sk-archive-row{{ if $cover }} sk-archive-row--has-cover{{ end }}">
       <time class="sk-archive-date sk-tabular" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01·02" }}</time>
       <a class="sk-archive-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
       {{- with .Params.categories -}}
       <span class="sk-archive-cat">{{ index . 0 }}</span>
+      {{- else -}}
+        {{- if $cover -}}
+      <span class="sk-archive-cat" aria-hidden="true"></span>
+        {{- end -}}
+      {{- end -}}
+      {{- with $cover -}}
+      <a class="sk-cover-link sk-archive-thumb" href="{{ $item.RelPermalink }}" aria-hidden="true" tabindex="-1">
+        {{- partial "post-cover.html" (dict "src" . "alt" "" "size" "sm") -}}
+      </a>
       {{- end -}}
     </li>
     {{- end -}}

@@ -148,22 +148,6 @@
   color: var(--sk-accent);
 }
 
-/* Mounted article cover */
-.sk-article-cover {
-  margin: 0 0 32px;
-}
-
-.sk-article-cover .sk-cover-mat img {
-  max-height: 460px;
-}
-
-.sk-cover-caption {
-  margin-top: 10px;
-  text-align: center;
-  font-size: 0.82rem;
-  color: var(--sk-muted);
-}
-
 /* Desktop sticky TOC */
 .sk-toc-aside {
   display: none;
@@ -264,6 +248,16 @@
   color: var(--sk-accent);
   font-weight: 500;
   border-left-color: var(--sk-accent);
+}
+
+.sk-toc-nav img,
+.sk-toc-nav picture,
+.sk-toc-nav figure,
+.sk-toc-nav svg,
+.sk-toc-nav video,
+.sk-toc-nav audio,
+.sk-toc-nav iframe {
+  display: none;
 }
 
 /* Narrow-screen collapsible TOC drawer */

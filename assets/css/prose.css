@@ -277,6 +277,45 @@
   cursor: zoom-in;
 }
 
+/* Embedded video frames (Bilibili / YouTube) */
+.sk-video {
+  margin: 1.75em 0;
+}
+
+.sk-video-frame {
+  padding: 6px;
+  border: 1px solid var(--sk-border);
+  border-radius: var(--sk-radius-sm);
+  background: var(--sk-surface);
+  box-shadow: var(--sk-shadow-frame);
+}
+
+.sk-video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--sk-border);
+  border-radius: 2px;
+  background: #141514;
+}
+
+.sk-video-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.sk-video-caption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--sk-muted);
+}
+
 .sk-terms-list {
   list-style: none;
   padding: 0;

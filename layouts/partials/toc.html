@@ -1,4 +1,5 @@
 {{- $page := .page -}}
+{{- $toc := .toc | default (partial "toc-html.html" $page) -}}
 {{- $variant := .variant | default "desktop" -}}
 {{- if eq $variant "mobile" -}}
 <div class="sk-toc-mobile">
@@ -13,7 +14,7 @@
   </button>
   <div id="sk-toc-mobile-panel" class="sk-toc-mobile-panel" data-toc-mobile-panel hidden>
     <nav class="sk-toc-nav sk-toc-nav--mobile" data-toc-nav aria-label="文章目录">
-      {{ $page.TableOfContents }}
+      {{ $toc }}
     </nav>
   </div>
 </div>
@@ -24,7 +25,7 @@
     <span class="sk-toc-percent sk-tabular" data-toc-percent>0%</span>
   </div>
   <nav class="sk-toc-nav" data-toc-nav aria-label="文章目录">
-    {{ $page.TableOfContents }}
+    {{ $toc }}
   </nav>
 </aside>
 {{- end -}}

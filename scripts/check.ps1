@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $TmpRoot = Join-Path $RepoRoot ".tmp-check"
@@ -77,6 +77,60 @@ function Assert-SearchIndex {
   Write-Host "  OK: $Label index.json ($($list.Count) entries, schema valid)" -ForegroundColor DarkGreen
 }
 
+function Assert-TocClean {
+  param([string]$RootDir, [string]$Label)
+  $bad = @()
+  $pages = Get-ChildItem $RootDir -Recurse -Filter "index.html" -ErrorAction SilentlyContinue
+  foreach ($p in $pages) {
+    $raw = Get-Content $p.FullName -Raw -Encoding UTF8
+    $tocs = [regex]::Matches($raw, '<nav id="?TableOfContents"?>.*?</nav>', [System.Text.RegularExpressions.RegexOptions]::Singleline)
+    foreach ($m in $tocs) {
+      $val = $m.Value
+      if ($val -match '<(?:img|picture|figure|svg|video|audio|iframe)\b' -or $val -match '<a\b[^>]*>\s*</a>') {
+        $bad += $p.FullName
+        break
+      }
+    }
+  }
+  if ($bad.Count -gt 0) {
+    throw "$Label TOC contains embedded media or empty links in $($bad.Count) page(s): $($bad -join ', ')"
+  }
+  Write-Host "  OK: $Label TOC clean across $($pages.Count) page(s)" -ForegroundColor DarkGreen
+}
+
+function Assert-VideoEmbedsClean {
+  param([string]$Path, [int]$ExpectedCount, [string]$Label)
+  Assert-FileExists -Path $Path -Label $Label
+  $html = Get-Content $Path -Raw -Encoding UTF8
+  if ($html -match '<!-- raw HTML omitted -->') {
+    throw "$Label contains raw HTML omitted comment (ensure markup.goldmark.renderer.unsafe = true)"
+  }
+  $iframes = [regex]::Matches($html, '<iframe\b[^>]*>', [System.Text.RegularExpressions.RegexOptions]::Singleline)
+  if ($iframes.Count -lt $ExpectedCount) {
+    throw "$Label has $($iframes.Count) iframe(s), expected at least $ExpectedCount"
+  }
+  foreach ($m in $iframes) {
+    $tag = $m.Value
+    if ($tag -notmatch 'sk-video-iframe') {
+      throw "$Label contains un-normalized iframe: $tag"
+    }
+    if ($tag -notmatch 'autoplay=0') {
+      throw "$Label iframe missing autoplay=0 in src: $tag"
+    }
+    if ($tag -match 'autoplay=1') {
+      throw "$Label iframe still contains autoplay=1: $tag"
+    }
+    $allowMatch = [regex]::Match($tag, 'allow=(?:"([^"]*)"|''([^'']*)''|([^\s>]+))')
+    if ($allowMatch.Success) {
+      $allowVal = $allowMatch.Groups[1].Value + $allowMatch.Groups[2].Value + $allowMatch.Groups[3].Value
+      if ($allowVal -match '\bautoplay\b') {
+        throw "$Label iframe allow attribute still permits autoplay: $allowVal"
+      }
+    }
+  }
+  Write-Host "  OK: $Label ($($iframes.Count) video iframe(s), autoplay disabled)" -ForegroundColor DarkGreen
+}
+
 Push-Location $RepoRoot
 try {
   if (Test-Path $TmpRoot) {
@@ -146,6 +200,7 @@ try {
     "data-domain-bar",
     "sk-catalogue",
     "sk-cover-frame",
+    "sk-catalogue-item--has-cover",
     "/hugo-theme-songke/images/demo-cover.svg",
     "/hugo-theme-songke/posts/",
     "data-search-modal",
@@ -156,8 +211,20 @@ try {
   )
   Assert-HtmlContains -Path (Join-Path $ExampleDest "posts/index.html") -Label "exampleSite archive" -Tokens @(
     "sk-archive-year",
-    "sk-year-nav"
+    "sk-year-nav",
+    "sk-archive-row--has-cover",
+    "sk-archive-thumb",
+    "/hugo-theme-songke/images/demo-cover.svg"
   )
+  $exCatPages = Get-ChildItem (Join-Path $ExampleDest "categories") -Recurse -Filter "index.html" -ErrorAction SilentlyContinue
+  $exCatWithCover = $exCatPages | Where-Object { (Get-Content $_.FullName -Raw -Encoding UTF8) -match 'sk-cover-frame' }
+  if (-not $exCatWithCover) {
+    throw "No exampleSite category list page rendered sk-cover-frame for covered posts"
+  }
+  $exIndexHtml = Get-Content (Join-Path $ExampleDest "index.html") -Raw -Encoding UTF8
+  if ($exIndexHtml -notmatch 'class=sk-catalogue-item[\s>]' -and $exIndexHtml -notmatch 'class="sk-catalogue-item"') {
+    throw "exampleSite/index.html missing uncovered catalogue item class sk-catalogue-item"
+  }
   Assert-HtmlContains -Path (Join-Path $ExampleDest "categories/index.html") -Label "exampleSite categories" -Tokens @(
     "sk-category-grid"
   )
@@ -173,16 +240,33 @@ try {
   if ($exHtmlRaw -match '/hugo-theme-songke/hugo-theme-songke/') {
     throw "exampleSite/index.html contains duplicated subpath prefix /hugo-theme-songke/hugo-theme-songke/"
   }
-  Assert-SearchIndex -JsonPath (Join-Path $ExampleDest "index.json") -MinCount 4 -Label "exampleSite"
+  Assert-SearchIndex -JsonPath (Join-Path $ExampleDest "index.json") -MinCount 5 -Label "exampleSite"
   Assert-HtmlContains -Path (Join-Path $ExampleDest "posts/songke-typography-specimen/index.html") -Label "exampleSite article" -Tokens @(
     "data-reading-progress",
     "data-toc-nav",
     "sk-article-layout--with-toc",
     "sk-heading-anchor",
-    "sk-article-cover",
-    "/hugo-theme-songke/images/demo-cover.svg",
     "chroma"
   )
+  Assert-HtmlNotContains -Path (Join-Path $ExampleDest "posts/songke-typography-specimen/index.html") -Label "exampleSite article coverless" -Tokens @(
+    "sk-article-cover",
+    "sk-cover-frame"
+  )
+  Assert-HtmlContains -Path (Join-Path $ExampleDest "posts/video-embed-demo/index.html") -Label "exampleSite video demo" -Tokens @(
+    "sk-video--bilibili",
+    "sk-video--youtube",
+    "sk-video-iframe",
+    "https://player.bilibili.com/player.html",
+    "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "autoplay=0"
+  )
+  Assert-HtmlNotContains -Path (Join-Path $ExampleDest "posts/video-embed-demo/index.html") -Label "exampleSite video demo" -Tokens @(
+    "sk-article-cover",
+    "sk-cover-frame",
+    "mermaid.min.js",
+    "katex.min.js"
+  )
+  Assert-VideoEmbedsClean -Path (Join-Path $ExampleDest "posts/video-embed-demo/index.html") -ExpectedCount 4 -Label "exampleSite video demo"
   Assert-HtmlNotContains -Path (Join-Path $ExampleDest "posts/songke-typography-specimen/index.html") -Label "exampleSite normal article" -Tokens @(
     "mermaid.min.js",
     "katex.min.js"
@@ -201,6 +285,7 @@ try {
   Assert-HtmlNotContains -Path (Join-Path $ExampleDest "posts/complexity-and-math/index.html") -Label "exampleSite math article" -Tokens @(
     "mermaid.min.js"
   )
+  Assert-TocClean -RootDir $ExampleDest -Label "exampleSite"
   Write-Host "  OK: exampleSite build clean ($($exCss[0].Name), $($exJs[0].Name))" -ForegroundColor DarkGreen
 
   # [4/4] Build & assert real 270-post blog (read-only)
@@ -251,13 +336,21 @@ try {
       "sk-post-nav",
       "chroma"
     )
+    Assert-HtmlNotContains -Path (Join-Path $RealDest "posts/index.html") -Label "real-site archive uncovered" -Tokens @(
+      "sk-archive-row--has-cover"
+    )
     Assert-HtmlNotContains -Path (Join-Path $RealDest "grafana-loki-complete-guide/index.html") -Label "real-site loki article" -Tokens @(
       "mermaid.min.js",
-      "katex.min.js"
+      "katex.min.js",
+      "sk-article-cover"
     )
     Assert-HtmlContains -Path (Join-Path $RealDest "colab-llama-cpp-tunnel/index.html") -Label "real-site colab article" -Tokens @(
       "loading=lazy",
-      "data-lightbox-img"
+      "data-lightbox-img",
+      "star.png",
+      "tihu.png",
+      "data-toc-nav",
+      "1.1. 整体思路"
     )
     Assert-HtmlNotContains -Path (Join-Path $RealDest "colab-llama-cpp-tunnel/index.html") -Label "real-site colab article" -Tokens @(
       "mermaid.min.js",
@@ -279,6 +372,7 @@ try {
     Assert-HtmlNotContains -Path (Join-Path $RealDest "fsrs-algorithm/index.html") -Label "real-site fsrs math article" -Tokens @(
       "mermaid.min.js"
     )
+    Assert-TocClean -RootDir $RealDest -Label "real-site"
     Write-Host "  OK: real blog build clean" -ForegroundColor DarkGreen
   } else {
     Write-Host "  SKIP: real blog not found at $RealPosts" -ForegroundColor Yellow

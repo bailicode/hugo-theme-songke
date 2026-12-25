@@ -1,0 +1,15 @@
+{{- $toc := string .TableOfContents -}}
+{{- range (slice "svg" "picture" "figure" "video" "audio" "iframe") -}}
+  {{- $toc = replaceRE (printf `(?is)<%s\b[^>]*>.*?</%s>` . .) "" $toc -}}
+{{- end -}}
+{{- $toc = replaceRE `(?is)<(?:img|source|br)\b[^>]*/?>` "" $toc -}}
+{{- range (slice "strong" "b" "em" "i" "span" "code" "del" "s") -}}
+  {{- $toc = replaceRE (printf `(?is)<%s\b[^>]*>\s*</%s>` . .) "" $toc -}}
+{{- end -}}
+{{- $toc = replaceRE `(?is)<a\b[^>]*>\s*</a>` "" $toc -}}
+{{- range seq 2 -}}
+  {{- $toc = replaceRE `(?is)<li\b[^>]*>\s*</li>` "" $toc -}}
+  {{- $toc = replaceRE `(?is)<ul\b[^>]*>\s*</ul>` "" $toc -}}
+  {{- $toc = replaceRE `(?is)<ol\b[^>]*>\s*</ol>` "" $toc -}}
+{{- end -}}
+{{- return ($toc | safeHTML) -}}

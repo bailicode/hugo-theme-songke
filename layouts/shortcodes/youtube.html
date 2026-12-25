@@ -1,0 +1,46 @@
+{{- $raw := "" -}}
+{{- $id := "" -}}
+{{- $start := "" -}}
+{{- $title := "YouTube 视频" -}}
+{{- $caption := "" -}}
+
+{{- if .IsNamedParams -}}
+  {{- $raw = trim (string (.Get "id" | default (.Get "url" | default ""))) " \t\r\n" -}}
+  {{- $start = trim (string (.Get "start" | default (.Get "t" | default ""))) " \t\r\n" -}}
+  {{- $title = trim (string (.Get "title" | default "YouTube 视频")) " \t\r\n" -}}
+  {{- $caption = trim (string (.Get "caption" | default "")) " \t\r\n" -}}
+{{- else -}}
+  {{- $raw = trim (string (.Get 0 | default "")) " \t\r\n" -}}
+  {{- if gt (len .Params) 1 -}}
+    {{- $start = trim (string (.Get 1 | default "")) " \t\r\n" -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $raw -}}
+  {{- $clean := replace $raw "&amp;" "&" -}}
+  {{- $vMatch := findRE `(?i)[?&]v=([0-9A-Za-z_-]{6,})` $clean 1 -}}
+  {{- $shortMatch := findRE `(?i)(?:youtu\.be|youtube\.com/embed|youtube-nocookie\.com/embed|youtube\.com/shorts)/([0-9A-Za-z_-]{6,})` $clean 1 -}}
+  {{- if gt (len $vMatch) 0 -}}
+    {{- $id = replaceRE `(?i)^[?&]v=([0-9A-Za-z_-]{6,})$` `$1` (index $vMatch 0) -}}
+  {{- else if gt (len $shortMatch) 0 -}}
+    {{- $id = replaceRE `(?i)^(?:youtu\.be|youtube\.com/embed|youtube-nocookie\.com/embed|youtube\.com/shorts)/([0-9A-Za-z_-]{6,})$` `$1` (index $shortMatch 0) -}}
+  {{- else if gt (len (findRE `^[0-9A-Za-z_-]{6,}$` $clean)) 0 -}}
+    {{- $id = $clean -}}
+  {{- end -}}
+
+  {{- if eq $start "" -}}
+    {{- $tMatch := findRE `(?i)[?&](?:t|start)=(\d+)` $clean 1 -}}
+    {{- if gt (len $tMatch) 0 -}}
+      {{- $start = replaceRE `(?i)^[?&](?:t|start)=(\d+)$` `$1` (index $tMatch 0) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $id -}}
+  {{- $qs := slice "autoplay=0" "rel=0" -}}
+  {{- if and $start (gt (len (findRE `^\d+$` $start)) 0) -}}
+    {{- $qs = $qs | append (printf "start=%s" $start) -}}
+  {{- end -}}
+  {{- $src := printf "https://www.youtube.com/embed/%s?%s" $id (delimit $qs "&") -}}
+  {{- partial "video-embed.html" (dict "provider" "youtube" "src" $src "title" $title "caption" $caption) -}}
+{{- end -}}

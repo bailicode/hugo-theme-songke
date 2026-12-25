@@ -53,6 +53,9 @@ pluralizeListTitles = false
   url = "https://fonts.googleapis.cn/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;600;700&display=swap"
 
 [markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
   [markup.tableOfContents]
     startLevel = 2
     endLevel = 3

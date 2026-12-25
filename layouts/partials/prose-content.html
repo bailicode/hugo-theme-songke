@@ -1,0 +1,49 @@
+{{- $content := string .Content -}}
+{{- $iframes := findRE `(?is)<iframe\b[^>]*>.*?</iframe>` $content -}}
+{{- if gt (len $iframes) 0 -}}
+  {{- range $raw := uniq $iframes -}}
+    {{- if not (strings.Contains $raw `sk-video-iframe`) -}}
+      {{- $src := "" -}}
+      {{- $mDouble := findRE `(?i)\bsrc\s*=\s*"([^"]+)"` $raw 1 -}}
+      {{- $mSingle := findRE `(?i)\bsrc\s*=\s*'([^']+)'` $raw 1 -}}
+      {{- if gt (len $mDouble) 0 -}}
+        {{- $src = replaceRE `(?i)^src\s*=\s*"([^"]+)"$` `$1` (index $mDouble 0) -}}
+      {{- else if gt (len $mSingle) 0 -}}
+        {{- $src = replaceRE `(?i)^src\s*=\s*'([^']+)'$` `$1` (index $mSingle 0) -}}
+      {{- end -}}
+      {{- $src = replace $src "&amp;" "&" -}}
+      {{- $provider := "" -}}
+      {{- if gt (len (findRE `(?i)^(?:https?:)?//player\.bilibili\.com/player\.html` $src)) 0 -}}
+        {{- $provider = "bilibili" -}}
+      {{- else if gt (len (findRE `(?i)^(?:https?:)?//(?:www\.)?(?:youtube\.com|youtube-nocookie\.com)/embed/` $src)) 0 -}}
+        {{- $provider = "youtube" -}}
+      {{- end -}}
+      {{- if $provider -}}
+        {{- if hasPrefix $src "//" -}}
+          {{- $src = printf "https:%s" $src -}}
+        {{- else if hasPrefix $src "http://" -}}
+          {{- $src = replaceRE `(?i)^http://` `https://` $src -}}
+        {{- end -}}
+        {{- $src = replaceRE `(?i)([?&])autoplay=[^&]*&` `$1` $src -}}
+        {{- $src = replaceRE `(?i)[?&]autoplay=[^&]*$` `` $src -}}
+        {{- if strings.Contains $src "?" -}}
+          {{- $src = printf "%s&autoplay=0" $src -}}
+        {{- else -}}
+          {{- $src = printf "%s?autoplay=0" $src -}}
+        {{- end -}}
+        {{- $title := cond (eq $provider "bilibili") "Bilibili 视频" "YouTube 视频" -}}
+        {{- $tDouble := findRE `(?i)\btitle\s*=\s*"([^"]+)"` $raw 1 -}}
+        {{- $tSingle := findRE `(?i)\btitle\s*=\s*'([^']+)'` $raw 1 -}}
+        {{- if gt (len $tDouble) 0 -}}
+          {{- $title = replaceRE `(?i)^title\s*=\s*"([^"]+)"$` `$1` (index $tDouble 0) -}}
+        {{- else if gt (len $tSingle) 0 -}}
+          {{- $title = replaceRE `(?i)^title\s*=\s*'([^']+)'$` `$1` (index $tSingle 0) -}}
+        {{- end -}}
+        {{- $embed := partial "video-embed.html" (dict "provider" $provider "src" $src "title" $title) -}}
+        {{- $content = replace $content $raw (string $embed) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $content = replaceRE `(?is)<p>\s*(<figure class="sk-video\b[^>]*>.*?</figure>)\s*</p>` `$1` $content -}}
+{{- end -}}
+{{- return ($content | safeHTML) -}}
