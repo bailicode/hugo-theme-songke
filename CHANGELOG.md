@@ -2,6 +2,22 @@
 
 All notable changes to **SongKe (`hugo-theme-songke`)** will be documented in this file.
 
+## [0.2.0-beta] - 2026-12-25
+
+### Added
+- **Bilibili & YouTube non-autoplay video embeds**:
+  - Automatic build-time normalization (`layouts/partials/prose-content.html`) for raw pasted official Bilibili (`player.bilibili.com/player.html`) and YouTube (`youtube.com/embed/` & `youtube-nocookie.com/embed/`) `<iframe>` snippets (when `[markup.goldmark.renderer] unsafe = true` is enabled).
+  - Native `{{< bilibili >}}` and `{{< youtube >}}` shortcodes supporting IDs, full watch/share URLs, start time / page parameters, and optional captions without requiring `unsafe = true`.
+  - Unified 16:9 Song-framed video container (`layouts/partials/video-embed.html`) with double-locked silent loading (`autoplay=0` enforced in `src` and `autoplay` stripped from `allow`, plus `loading="lazy"`).
+- **Archive cover thumbnails**: `/posts/` chronological archive (`layouts/_default/list.html`) now renders compact Song-mounted cover thumbnails when a post defines `cover`/`image`, while posts without covers retain the original single-line layout.
+- **Permanent regression guardrails** in `scripts/check.ps1`: `Assert-TocClean` (blocks embedded media or empty links inside TOC across all built pages) and `Assert-VideoEmbedsClean` (enforces normalized video iframes with autoplay disabled), plus list-only cover assertions and `exampleSite/content/posts/video-embed-demo.md`.
+
+### Changed
+- **List-only article covers**: removed `.sk-article-cover` from `layouts/_default/single.html` (and unused CSS from `assets/css/article.css`) so `cover`/`image` displays only in list views (homepage spotlight, catalogue stream, domain filter, chronological archive, taxonomy lists) and `<head>` `og:image`, keeping article detail pages focused on reading.
+
+### Fixed
+- **TOC media leakage**: added `layouts/partials/toc-html.html` (plus CSS/JS defense-in-depth in `assets/css/article.css` and `assets/js/toc.js`) to strip images/media and empty links from `.TableOfContents` (e.g., accidental Setext `---` headings following image lines), and updated `render-heading.html` to omit `#` anchor links on image-only headings (Hugo `v0.114.0` compatible).
+
 ## [0.1.0-beta] - 2026-12-25
 
 Initial public release — zero-Sass, Hugo `v0.114.0+` standard edition compatible.
