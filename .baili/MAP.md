@@ -16,6 +16,7 @@
 | `assets/js/` | 零依赖原生交互脚本（双境、快筛、目录、代码复制、灯箱、检索与标签筛选、按需 Mermaid/KaTeX） | `theme.js`, `home-filter.js`, `toc.js`, `code-blocks.js`, `lightbox.js`, `search.js`, `mermaid-init.js`, `math-init.js`, `main.js` |
 | `layouts/` | Hugo 模板（全局壳、首页、编年归档、分类/标签、检索弹层、详情、404、JSON、按需增强与钩子） | `_default/baseof.html`, `_default/list.html`, `_default/terms.html`, `_default/taxonomy.html`, `partials/search-modal.html`, `search/list.html`, `404.html` |
 | `exampleSite/` | 开源纯净演示站（含封面、代码、表格、Mermaid、公式样文） | `hugo.toml`, `content/posts/` |
+| `.github/workflows/` | GitHub Pages 自动构建与发布 `exampleSite` 演示站 | `pages.yml` |
 | `scripts/` | `strict` 一键门禁与真实博客只读挂载预览配置 | `check.ps1`, `dev-real.ps1`, `real-site.toml` |
 | `static/` | 静态图标与印章 SVG 资源 | `favicon.svg` |
 | 根目录文档 | 开源说明、版本变更、MIT 协议与主题元数据 | `README.md`, `CHANGELOG.md`, `LICENSE`, `theme.toml` |

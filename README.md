@@ -3,6 +3,8 @@
 > 格物致知，器以载道。  
 > **Song-dynasty editorial clarity for technical writing.**
 
+在线演示：https://bailicode.github.io/hugo-theme-songke/
+
 `hugo-theme-songke` 是一款面向技术博主与开源社区的东方宋式美学 Hugo 主题。它不堆砌仿古贴图，而是以**第一性原理的极致长文与代码阅读体验**为骨、以**宋刻本的秩序、克制留白与器物比例**为韵——兼容 **Hugo 标准版 `v0.114.0+`（零 Sass / 零 Extended 依赖）** 与纯原生 ES JavaScript。
 
 ---
