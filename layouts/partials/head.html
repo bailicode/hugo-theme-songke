@@ -27,7 +27,33 @@
 {{- else -}}
 <meta name="twitter:card" content="summary">
 {{- end -}}
-<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+{{- $favicon := .Site.Params.favicon | default "favicon.svg" -}}
+{{- $faviconURL := $favicon -}}
+{{- if not (or (hasPrefix $favicon "http://") (hasPrefix $favicon "https://") (hasPrefix $favicon "//")) -}}
+  {{- $faviconURL = strings.TrimPrefix "/" $favicon | relURL -}}
+{{- end -}}
+{{- $favLower := lower $favicon -}}
+{{- if hasSuffix $favLower ".svg" -}}
+<link rel="icon" type="image/svg+xml" href="{{ $faviconURL }}">
+{{- else if hasSuffix $favLower ".png" -}}
+<link rel="icon" type="image/png" href="{{ $faviconURL }}">
+{{- else -}}
+<link rel="icon" href="{{ $faviconURL }}">
+{{- end -}}
+{{- with .Site.Params.favicon_ico -}}
+  {{- $favIcoURL := . -}}
+  {{- if not (or (hasPrefix . "http://") (hasPrefix . "https://") (hasPrefix . "//")) -}}
+    {{- $favIcoURL = strings.TrimPrefix "/" . | relURL -}}
+  {{- end -}}
+<link rel="alternate icon" href="{{ $favIcoURL }}">
+{{- end -}}
+{{- with .Site.Params.apple_touch_icon -}}
+  {{- $touchURL := . -}}
+  {{- if not (or (hasPrefix . "http://") (hasPrefix . "https://") (hasPrefix . "//")) -}}
+    {{- $touchURL = strings.TrimPrefix "/" . | relURL -}}
+  {{- end -}}
+<link rel="apple-touch-icon" href="{{ $touchURL }}">
+{{- end -}}
 {{- with .OutputFormats.Get "RSS" -}}
 <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ $.Site.Title }}">
 {{- end -}}

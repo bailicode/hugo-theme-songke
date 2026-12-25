@@ -1,10 +1,29 @@
 {{- $brand := .Site.Params.brand | default .Site.Title -}}
 {{- $seal := .Site.Params.seal | default (substr $brand 0 1) -}}
+{{- $logo := .Site.Params.logo | default "" -}}
+{{- $logoDark := .Site.Params.logo_dark | default "" -}}
+{{- $logoURL := $logo -}}
+{{- if and $logo (not (or (hasPrefix $logo "http://") (hasPrefix $logo "https://") (hasPrefix $logo "//"))) -}}
+  {{- $logoURL = strings.TrimPrefix "/" $logo | relURL -}}
+{{- end -}}
+{{- $logoDarkURL := $logoDark -}}
+{{- if and $logoDark (not (or (hasPrefix $logoDark "http://") (hasPrefix $logoDark "https://") (hasPrefix $logoDark "//"))) -}}
+  {{- $logoDarkURL = strings.TrimPrefix "/" $logoDark | relURL -}}
+{{- end -}}
 {{- $menu := .Site.Menus.main -}}
 <header class="sk-header">
   <div class="sk-shell sk-header-inner">
     <a class="sk-brand" href="{{ .Site.Home.RelPermalink }}">
+      {{- if $logoURL -}}
+        {{- if $logoDarkURL -}}
+      <img class="sk-brand-logo sk-brand-logo--light" src="{{ $logoURL }}" alt="" width="28" height="28" decoding="async">
+      <img class="sk-brand-logo sk-brand-logo--dark" src="{{ $logoDarkURL }}" alt="" width="28" height="28" decoding="async">
+        {{- else -}}
+      <img class="sk-brand-logo" src="{{ $logoURL }}" alt="" width="28" height="28" decoding="async">
+        {{- end -}}
+      {{- else -}}
       <span class="sk-seal-mark" aria-hidden="true">{{ $seal }}</span>
+      {{- end -}}
       <span>{{ $brand }}</span>
     </a>
     <div class="sk-header-right">

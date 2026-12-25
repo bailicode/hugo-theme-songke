@@ -64,3 +64,10 @@
   - 从 `layouts/_default/single.html` 移除 `.sk-article-cover`（同步清理 `assets/css/article.css` 死样式），保留 `head.html` 中的 `og:image` 用于社交分享卡片。
   - 为 `layouts/_default/list.html`（`/posts/` 编年归档）补齐可选 `.sk-archive-row--has-cover` + `.sk-archive-thumb` 缩略图，无封面条目保持原单行样式；首页、领域快筛与分类/标签列表既有条件渲染保持不变。
   - **永久护栏**：`scripts/check.ps1` 断言正文页不含 `sk-article-cover`/`sk-cover-frame`，同时断言 `exampleSite` 首页/归档/分类列表含装裱封面，且 `real-site` 无封面归档页不含 `sk-archive-row--has-cover`。
+
+### [2026-12-25] 支持自定义品牌 Logo 与 Favicon 配置
+- **设计决策**：在 `header.html` 与 `layout.css` 支持可选 `params.logo` / `params.logo_dark`（相对路径走 `relURL` 兼容子路径部署），设置后替换朱砂方印并保留站名文字，未设置时维持默认朱砂方印；在 `head.html` 支持可选 `params.favicon`（自动识别 `.svg` / `.png`）、`params.favicon_ico` 与 `params.apple_touch_icon`，默认回退主题内置 `favicon.svg`。
+
+### [2026-12-25] 正式启用「一刀刻圆（Carved Disc）」矢量标志
+- **设计决策**：经 `/baili-logo` 共识门禁与三方案横评后，选定方案一「一刀刻圆（`Carved Disc`，8 锚点纯圆负空间 `S` 通道，素笺 `#A83B30` / 松烟 `#C9564A`）」作为项目品牌标志。
+- **资产落盘**：更新主题默认 `static/favicon.svg` 与多分辨率 `static/favicon.ico`；在 `exampleSite/static/images/` 配置演示站 `logo.svg`、`logo-dark.svg`、`apple-touch-icon.png` 并接入 `exampleSite/hugo.toml`；在 `.github/assets/` 归档开源展示全套 SVG/PNG/横幅并更新 `README.md` 顶部自适应 `<picture>` 展示位。

@@ -35,6 +35,10 @@ paginate = 10
 [params]
   brand = "宋刻"
   seal = "宋"
+  logo = "/images/logo.svg"
+  logo_dark = "/images/logo-dark.svg"
+  favicon_ico = "/favicon.ico"
+  apple_touch_icon = "/images/apple-touch-icon.png"
   subtitle = "格物致知，器以载道。面向技术写作的东方宋式美学主题。"
   author = "百里"
   defaultTheme = "light"

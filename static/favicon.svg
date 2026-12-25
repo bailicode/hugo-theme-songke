@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="宋刻">
-  <rect x="4" y="4" width="56" height="56" rx="8" fill="#A93E33"/>
-  <rect x="9" y="9" width="46" height="46" rx="4" fill="none" stroke="#F7F5F0" stroke-width="1.5" stroke-opacity="0.72"/>
-  <text x="32" y="43" text-anchor="middle" fill="#F7F5F0" font-family="Georgia, 'Songti SC', 'SimSun', serif" font-size="32" font-weight="600">宋</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="宋刻 · SongKe">
+  <style>@media (prefers-color-scheme: dark) { .sk-mark { fill: #C9564A; } }</style>
+  <path class="sk-mark" fill="#A83B30" d="M 132.92 44 A 64 64 0 0 0 18.58 98 L 79.92 98 L 49.06 44 Z"/>
+  <path class="sk-mark" fill="#A83B30" d="M 27.08 116 A 64 64 0 0 0 141.42 62 L 80.08 62 L 110.94 116 Z"/>
 </svg>

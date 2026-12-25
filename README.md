@@ -1,9 +1,14 @@
-# 宋刻 · SongKe
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/readme-banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./.github/assets/readme-banner-light.png">
+    <img alt="宋刻 · SongKe" src="./.github/assets/readme-banner-dark.png" width="100%">
+  </picture>
+</p>
 
-> 格物致知，器以载道。  
-> **Song-dynasty editorial clarity for technical writing.**
-
-在线演示：https://bailicode.github.io/hugo-theme-songke/
+<p align="center">
+  <a href="https://bailicode.github.io/hugo-theme-songke/">在线演示</a>
+</p>
 
 `hugo-theme-songke` 是一款面向技术博主与开源社区的东方宋式美学 Hugo 主题。它不堆砌仿古贴图，而是以**第一性原理的极致长文与代码阅读体验**为骨、以**宋刻本的秩序、克制留白与器物比例**为韵——兼容 **Hugo 标准版 `v0.114.0+`（零 Sass / 零 Extended 依赖）** 与纯原生 ES JavaScript。
 
@@ -127,7 +132,12 @@ hugo server --source exampleSite --disableFastRender
 | 参数 | 默认值 | 说明 |
 | :--- | :--- | :--- |
 | `brand` | `.Site.Title` | 顶栏与首页标题文字 |
-| `seal` | `brand` 首字 | 顶栏朱砂方印内文字 |
+| `seal` | `brand` 首字 | 顶栏朱砂方印内文字（未配置 `logo` 时展示） |
+| `logo` | `""` | 可选顶栏自定义 Logo 图片路径或外链；设置后替换朱砂方印，保留站名文字 |
+| `logo_dark` | `""` | 可选松烟暗境专用 Logo，配合 `logo` 自动随明暗境切换 |
+| `favicon` | `"favicon.svg"` | 站点 Favicon 路径或外链（自动识别 `.svg` / `.png`） |
+| `favicon_ico` | `""` | 可选兼容老浏览器的 `favicon.ico` 备用图标 |
+| `apple_touch_icon` | `""` | 可选 Apple Touch Icon（如 `/images/apple-touch-icon.png`） |
 | `subtitle` | `""` | 首页与默认 Meta 描述 |
 | `author` | `""` | 文章落款与页脚版权作者 |
 | `defaultTheme` | `"light"` | 默认明暗境：`light`（素笺）/ `dark`（松烟）/ `auto`（跟随系统） |

@@ -81,6 +81,32 @@
   transform: translateY(-1px);
 }
 
+.sk-brand-logo {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 220ms var(--sk-ease);
+}
+
+.sk-brand:hover .sk-brand-logo {
+  transform: translateY(-1px);
+}
+
+.sk-brand-logo--dark {
+  display: none;
+}
+
+html[data-theme="dark"] .sk-brand-logo--light {
+  display: none;
+}
+
+html[data-theme="dark"] .sk-brand-logo--dark {
+  display: block;
+}
+
 .sk-header-right {
   display: flex;
   align-items: center;
